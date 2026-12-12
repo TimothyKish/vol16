@@ -1,0 +1,8 @@
+{
+  "lake": "P1_Synthetic_Leavitt",
+  "algorithm": "sha256",
+  "n_files": 2,
+  "root_digest": "b74f22b2afb51c1abe796230209fe98a1ad30f29af26c375b08ad084d00cba8a",
+  "sealed_utc": "2026-11-22T20:32:23.790802+00:00",
+  "note": "root_digest covers every file including PROVENANCE.json. Record THIS value in the DOI."
+}

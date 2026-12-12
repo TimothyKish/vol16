@@ -1,0 +1,33 @@
+{
+  "pulled_utc": "2026-12-10T04:41:29.492186+00:00",
+  "tap_mirror_primary": "ESA_ESAC",
+  "tap_url_primary": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "stage1_vari_cepheid_rows": 7712,
+  "stage2_batches": 26,
+  "batch_size": 300,
+  "rows": 577,
+  "columns": [
+    "source_id",
+    "type_best_classification",
+    "mode_best_classification",
+    "pf",
+    "pf_error",
+    "ra",
+    "dec",
+    "phot_g_mean_mag",
+    "phot_g_mean_flux_over_error",
+    "phot_bp_mean_mag",
+    "phot_bp_mean_flux_over_error",
+    "phot_rp_mean_mag",
+    "phot_rp_mean_flux_over_error",
+    "bp_rp",
+    "parallax",
+    "parallax_error",
+    "parallax_over_error",
+    "ag_gspphot",
+    "mh_gspphot",
+    "ruwe"
+  ],
+  "adql_stage1": "SELECT TOP 50000\n    source_id, type_best_classification, mode_best_classification, pf, pf_error\nFROM gaiadr3.vari_cepheid\nWHERE pf IS NOT NULL\n  AND type_best_classification = 'DCEP'\n  AND mode_best_classification = 'FUNDAMENTAL'\nORDER BY source_id ASC",
+  "adql_stage2_template": "SELECT\n    source_id, ra, dec,\n    phot_g_mean_mag, phot_g_mean_flux_over_error,\n    phot_bp_mean_mag, phot_bp_mean_flux_over_error,\n    phot_rp_mean_mag, phot_rp_mean_flux_over_error,\n    bp_rp,\n    parallax, parallax_error, parallax_over_error,\n    ag_gspphot, mh_gspphot, ruwe\nFROM gaiadr3.gaia_source\nWHERE source_id IN ({id_list})\n  AND parallax_over_error > 10\n  AND ruwe < 1.4"
+}

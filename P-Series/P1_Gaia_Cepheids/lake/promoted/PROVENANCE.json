@@ -1,0 +1,11 @@
+{
+  "lake": "P1_Gaia_Cepheids",
+  "origin": "TIER-2 REGRESSION DEMONSTRATION. lake/promoted/P1_lake.csv is the GENUINE vol15-old sealed P1 lake (n=327; sha256 df2aa80947af92bba6ef7cdc2115be4c5c6ce0b19b94a2293396457abb0536b6, matching the original MANIFEST.sha256.json), re-used BYTE-IDENTICAL to prove the restructured engine_vectorpull reproduces first light. It was NOT re-pulled from Gaia in this container.",
+  "original_sealed_root_digest": "373be23fa429c4c87faf3e989ae121344c705725fc964f0c1635f2884c885746",
+  "tier1_status": "PENDING (beast): build_lake.py -> validate.py --on raw -> promote.py must reproduce P1_lake.csv byte-for-byte from the Gaia DR3 TAP raw pull (vari_cepheid x gaia_source, DCEP + ruwe<1.4 + S/N>10). promote.py then overwrites this file with the native ingest record.",
+  "n": 327,
+  "target": "abs_mag_G",
+  "features_X": ["log10_P"],
+  "sources": ["Gaia DR3 gaiadr3.vari_cepheid INNER JOIN gaiadr3.gaia_source (DCEP, ruwe<1.4, parallax_over_error>10)"],
+  "honesty_note": "Provenance states the true origin: a reused genuine sealed lake for engine regression, not a fresh ingest. No data was injected or fabricated."
+}

@@ -1,0 +1,17 @@
+{
+  "lake": "P2_SPARC",
+  "source": "Lelli, McGaugh & Schombert (2016), AJ 152, 157 (SPARC)",
+  "pulled_utc": "2026-12-10T04:56:44.193357+00:00",
+  "files": {
+    "SPARC_Lelli2016c.mrt": {
+      "url": "https://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "bytes": 28259,
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243"
+    },
+    "MassModels_Lelli2016c.mrt": {
+      "url": "https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "bytes": 269518,
+      "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c"
+    }
+  }
+}

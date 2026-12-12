@@ -1,0 +1,32 @@
+{
+  "lake": "P2_SPARC",
+  "source": "Lelli, McGaugh & Schombert (2016), AJ 152, 157 (SPARC)",
+  "quality_cuts": [
+    "Q in {1, 2}",
+    "Inc_deg >= 30.0",
+    "R_kpc > 0, Vobs_kms > 0, Reff_kpc > 0",
+    "e_Vobs_kms / Vobs_kms <= 0.10",
+    "g_bar > 0 (dropped non-positive baryonic rows)"
+  ],
+  "fiducial_mass_to_light": {
+    "upsilon_disk": 0.5,
+    "upsilon_bulge": 0.7,
+    "g_dagger_m_s2": 1.2e-10,
+    "ml_scatter_dex": 0.11
+  },
+  "counts": {
+    "galaxies_raw": 175,
+    "rows_raw": 3391,
+    "rows_after_merge": 3391,
+    "rows_dropped_nonpos_gbar": 0,
+    "rows_final": 2700,
+    "galaxies_final": 149,
+    "galaxies_train": 102,
+    "galaxies_test": 47,
+    "rows_train": 1718,
+    "rows_test": 982
+  },
+  "split_rule": "sha256('SPARC_VOL16_SPLIT_V1:' + galaxy)[:8] % 100 < 67 -> train else test",
+  "promoted_utc": "2026-12-10T04:57:29.264346+00:00",
+  "unit_of_independence": "galaxy"
+}

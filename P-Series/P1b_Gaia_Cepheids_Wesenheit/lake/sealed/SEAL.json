@@ -1,0 +1,9 @@
+{
+  "lake": "P1b_Gaia_Cepheids_Wesenheit",
+  "sealed_utc": "2026-12-10T04:45:03.181869+00:00",
+  "root_digest": "5aa9c0e98716eec815ab2f21600b990ef6d4772131cf60841ec88f176c48054f",
+  "files": [
+    "P1b_lake.csv",
+    "PROVENANCE.json"
+  ]
+}
