@@ -1,0 +1,15 @@
+name = "kishlattice"
+defaultTargets = ["KishLattice"]
+
+# Mathlib supplies ℂ, Complex.exp and the exponential lemmas the proofs use.
+# After cloning, pin the toolchain to the one mathlib wants:
+#   lake update            # fetches mathlib and writes the matching lean-toolchain
+#   lake exe cache get     # downloads mathlib's prebuilt .olean (avoids a multi-hour build)
+#   lake build
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "KishLattice"

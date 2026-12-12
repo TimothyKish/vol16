@@ -1,0 +1,23 @@
+{
+  "_doc": "P1 first-light regression pin. Tier-2 targets are the vol15-old sealed receipt (p1_cepheids_control_receipt.json) values at full precision; run_pipeline_vectorpull must reproduce them from the sealed lake.",
+  "target": "P1_Gaia_Cepheids",
+  "original_sealed_root_digest": "373be23fa429c4c87faf3e989ae121344c705725fc964f0c1635f2884c885746",
+  "first_light": {
+    "_source": "runs/p1_cepheids_control_receipt.json (vol15-old)",
+    "n": 327,
+    "B1_max_cv_r2": 0.440523,
+    "selftest_ingredients_cv_r2": 1.0,
+    "leavitt_slope": -2.4062,
+    "leavitt_r2": 0.426572,
+    "scramble_p": 0.0
+  },
+  "tolerance": {
+    "B1_max_cv_r2": 5e-4,
+    "selftest_ingredients_cv_r2": 1e-6,
+    "leavitt_slope": 5e-3,
+    "leavitt_r2": 5e-4,
+    "scramble_p": 1e-2
+  },
+  "verdict_note": "The sealed receipt's verdict is FAIL — on the recovery bar (R^2>=0.50) only. The instrument is validated (B1 passes at 0.44, self-test 1.0, scramble crushed p=0, slope recovered at ~-2.41). Recovery-quality is observable-limited on ag_gspphot; the clean path is P1b (Wesenheit + FUNDAMENTAL + separated recovery criterion, new DOI) — a new target, not a rescue.",
+  "forward_plan": "Tier-1 (byte reproduction from Gaia raw via build_lake->validate->promote->seal) runs on the beast; this container demonstrates Tier-2 (engine reproduces first light from the sealed lake)."
+}

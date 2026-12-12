@@ -1,0 +1,93 @@
+{
+  "_doc": "Vector Pull Engine, AM-VLM-01-R3 (Atlas signed off 2026-12-10). Ready for pre-registration DOI mint; real SPARC test fold stays BLOCKED until doi_sealed is true.",
+  "arena": "SPARC",
+  "lake": "P2_SPARC",
+  "lake_sealed_root_digest": "2528767e56f2a4c1da2591321eaa082347cd7464a7cf5c242f0f9055aa808ef0",
+  "gates_config": "gates/p2_sparc.json",
+  "target": {
+    "name": "g_obs",
+    "residual_space": "log10(g_obs) - log10(g_RAR)",
+    "_doc": "observed radial acceleration (kinematics)"
+  },
+  "features": {
+    "allowed": [
+      "g_bar",
+      "radius_norm",
+      "surface_brightness",
+      "gas_fraction"
+    ],
+    "_wall": "NEVER a kinematic reconstruction of g_obs (no v_phi,R that give g_obs=v_phi^2/R). Enforced by the leakage audit."
+  },
+  "baseline": {
+    "name": "RAR",
+    "ref": "McGaugh-Lelli-Schombert 2016",
+    "free_params": 1,
+    "g_dagger": 1.2e-10,
+    "_doc": "acceleration scale (m/s^2); the RAR's one free parameter"
+  },
+  "split": {
+    "primary": "leave_galaxies_out",
+    "unit_of_independence": "galaxy",
+    "n_train_galaxies": 102,
+    "n_test_galaxies": 47,
+    "freeze_and_score_once": true,
+    "_doc": "PySR search, constant optimization, and Pareto selection occur strictly on TRAIN (102 gal). Exactly ONE frozen expression is promoted; the 47-galaxy TEST fold is opened ONCE to score it with zero refit."
+  },
+  "collapse": {
+    "method": "symbolic_regression_on_data",
+    "tool": "PySR",
+    "scored_backend": "PySR (SymbolicRegression.jl; native maxsize<=12 and nonlinear constant optimization)",
+    "local_shakeout_backend": "gplearn (plumbing/smoke-test only; no nonlinear constant optimization and no native hard maxsize — NOT byte-identical to the scored PySR run)",
+    "maxsize": 12,
+    "max_free_constants": 1,
+    "selection": "simplest <=1-constant law on Pareto front that wins on the TRAINING fold; frozen and scored once on TEST",
+    "pi_is_free_constant": true,
+    "_wall": "16/pi never seeded; emerges from free constant optimization or not at all."
+  },
+  "four_numbers": {
+    "h1_delta_bic_min": 6.0,
+    "h1_rss_reduction_min": 0.0787,
+    "law_max_free_constants": 1,
+    "law_maxsize": 12,
+    "galaxy_scramble_p_max": 0.01,
+    "galaxy_paired_test_p_max": 0.01,
+    "descriptive_constant_basket": {
+      "_doc": "AM-VLM-01-R3 amendment: NO pass/fail window and NO checkmark. If an unseeded dimensionless constant emerges in a WINNING law, report its value and fractional distance to this unbiased reference basket.",
+      "load_bearing": false,
+      "constants": {
+        "16_over_pi": 5.092958178940651,
+        "2_pi": 6.283185307179586,
+        "pi": 3.141592653589793,
+        "e": 2.718281828459045,
+        "sqrt_e": 1.6487212707001282,
+        "phi": 1.618033988749895,
+        "sqrt_2": 1.4142135623730951,
+        "ln_2": 0.6931471805599453
+      }
+    }
+  },
+  "independent_transfer": {
+    "target_surveys": [
+      "THINGS (de Blok et al. 2008)",
+      "LITTLE THINGS (Oh et al. 2015)"
+    ],
+    "gated_on_sparc_win": true,
+    "dedup_against_sparc_test_required": true,
+    "_doc": "Condition 2 (AM-VLM-01-R3): deduplicate by galaxy name against the SPARC test fold before any transfer evaluation."
+  },
+  "pre_seal_receipts": {
+    "gate1_resolution": "runs/P2_SPARC_GATE1_RESOLUTION.receipt.json",
+    "gate2_mll_sweep": "runs/P2_SPARC_GATE2_MLL_SWEEP_DESIGN.receipt.json",
+    "gate3_cepheid_control": "runs/P1B_CEPHEID_WESENHEIT_CONTROL.receipt.json",
+    "atlas_signoff_memo": "AM-VLM-01-R3"
+  },
+  "doi_record": null,
+  "run_gate": {
+    "_doc": "Real SPARC discriminating run is BLOCKED until all true. Only doi_sealed remains.",
+    "resolution_gate_passed": true,
+    "mll_sweep_designed": true,
+    "real_cepheid_control_passed": true,
+    "four_numbers_set": true,
+    "doi_sealed": false
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_doc": "P1b Gaia DR3 Fundamental Cepheid POSITIVE CONTROL (Reddening-Free Wesenheit W_G, Ripepi+ 2019/2023). New target per AM-LAKE-03; P1 remains sealed and untouched.",
+  "lake": "P1b_Gaia_Cepheids_Wesenheit",
+  "run_id": "P1B_CEPHEID_WESENHEIT_CONTROL",
+  "lake_file": "P1b_lake.csv",
+  "source": "Gaia DR3 vari_cepheid x gaia_source (DCEP, FUNDAMENTAL, ruwe<1.4, S/N>10)",
+  "schema_fields": [
+    "source_id", "pf", "phot_g_mean_mag", "phot_bp_mean_mag", "phot_rp_mean_mag",
+    "bp_rp", "parallax", "parallax_error", "parallax_over_error", "ruwe"
+  ],
+  "features_X": ["log10_P"],
+  "_features_note": "X is log10_P ONLY. G, BP, RP, bp_rp, and parallax are INGREDIENTS of abs_W_G and must NEVER enter X.",
+  "target_y": "abs_W_G",
+  "completeness_policy": {
+    "pf": "required_nonnull_positive",
+    "phot_g_mean_mag": "required_nonnull",
+    "phot_bp_mean_mag": "required_nonnull",
+    "phot_rp_mean_mag": "required_nonnull",
+    "bp_rp": "required_nonnull",
+    "parallax": "required_nonnull",
+    "parallax_error": "required_nonnull",
+    "parallax_over_error": "required_nonnull",
+    "ruwe": "required_nonnull",
+    "mh_gspphot": "optional_record_null_count"
+  },
+  "wesenheit": {
+    "formula": "W_G = phot_g_mean_mag - 1.90 * bp_rp",
+    "R_G": 1.90,
+    "ref": "Ripepi et al. 2019 (A&A 625, A14); Gaia DR3 standard Wesenheit band",
+    "_note": "Reddening-free by construction; eliminates GSP-Phot ag_gspphot missingness and extinction scatter."
+  },
+  "cuts": [
+    "parallax_over_error > 10",
+    "pf IS NOT NULL",
+    "type_best_classification = 'DCEP'",
+    "mode_best_classification = 'FUNDAMENTAL'",
+    "ruwe < 1.4"
+  ],
+  "parallax_zero_point": {
+    "applied": true,
+    "value_uas": -17,
+    "ref": "Lindegren+ 2021 (global mean)",
+    "_note": "corrected_parallax_mas = parallax - (value_uas/1000) = parallax + 0.017"
+  },
+  "derived_columns": {
+    "W_G": "phot_g_mean_mag - 1.90 * bp_rp",
+    "abs_W_G": "W_G + 5*log10(parallax_zp_mas/1000) + 5",
+    "log10_P": "log10(pf)"
+  },
+  "leakage_gate": {
+    "applies": true,
+    "features_tested": ["log10_P"],
+    "expected_cv_r2_approx": 0.90,
+    "scramble_null": "shuffle period<->abs_W_G; the recovered law must die under it"
+  },
+  "unit_of_independence": "per-star",
+  "pipeline": {
+    "strict_non_null": ["log10_P", "abs_W_G"],
+    "leakage_threshold": 0.99,
+    "scramble_reps": 1000,
+    "scramble_seed": 0,
+    "recovery_r2_min": 0.50
+  },
+  "selftest": {
+    "_doc": "Check-B: abs_W_G is exact linear combination of [phot_g_mean_mag, plx_term, bp_rp] -> R^2 = 1.0 proves leakage gate WOULD fire if ingredients leaked into X.",
+    "mag_col": "phot_g_mean_mag",
+    "parallax_col": "parallax",
+    "extinction_col": "bp_rp",
+    "parallax_zp_uas": -17
+  },
+  "run_gate": "OPEN",
+  "role": "positive control (Vol 16 Gate 3): recover Leavitt's Law from REAL Gaia DR3 Fundamental Cepheids in reddening-free Wesenheit W_G"
+}

@@ -1,0 +1,13 @@
+# Core scientific, astronomy, materials, and validation stack
+astroquery
+gwpy
+scikit-learn
+rdkit
+mp-api
+jsonschema
+sympy
+plotly
+PyYAML
+
+# Optional: uncomment only if rendering Manim animations (requires FFmpeg)
+# manim

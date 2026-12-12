@@ -1,0 +1,18 @@
+{
+  "run_id": "C1_PULSAR_POSITIVE_CONTROL",
+  "executed_utc": "2026-11-22T20:59:06.891244+00:00",
+  "lake": "C1_Pulsar_Spin_Velocity",
+  "lake_sealed_root_digest": "dd2844945f01edfd35bcb0ec8ab63967f78213a56289730f5593cb4c9aac98ae",
+  "config_md5": "537ca95f4acd08adc1473ae3f08f3ec9",
+  "n": 54,
+  "S2_rayleigh_doubled": 0.169116,
+  "S4_opm_fourfold": 0.286795,
+  "mean_phase_deg": 68.4,
+  "phase_config": "perpendicular",
+  "null_S_95": 0.234944,
+  "null_S_99": 0.289278,
+  "p_empirical": 0.21491,
+  "p_analytic": 0.213438,
+  "verdict": "NULL on 2-fold alignment (resolution-limited; not falsified). S4 fired but is sense-blind.",
+  "control_status": "OUTSTANDING \u2014 not blessed (AM-COMPASS-02 Rev 2)"
+}

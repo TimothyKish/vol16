@@ -1,0 +1,76 @@
+﻿# ==============================================================================
+# KishLattice Repository .gitignore
+# Note: Files >45 MB are staged off-repo on Google Drive (see LARGE_FILE_DOWNLOAD.md)
+# ==============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# --- Lean 4 / Lake (never redistribute Mathlib binaries) ---
+.lake/
+lake-packages/
+*.olean
+*.ilean
+elan-init.ps1
+
+# --- LaTeX Build Artifacts (keeps .tex and final .pdf) ---
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# --- Manim Render Cache ---
+media/
+
+# --- Local Staging for >45 MB Files & Archives ---
+large_files/
+*.tar.zst
+*.7z
+*.rar
+
+# --- Secrets, Environment & Local Tool Configs ---
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+
+# --- OS & Editor Noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.tmp
+*.bak
+.vscode/
+.idea/

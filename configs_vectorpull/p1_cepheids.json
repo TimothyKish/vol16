@@ -1,0 +1,59 @@
+{
+  "_doc": "P1 Gaia DR3 Cepheid POSITIVE CONTROL (Leavitt, sec.7). Corrected per Mondy AM-LAKE-01 R1 ruling.",
+  "lake": "P1_Gaia_Cepheids",
+  "run_id": "P1_CEPHEID_POSITIVE_CONTROL",
+  "lake_file": "P1_lake.csv",
+  "source": "Gaia DR3 vari_cepheid x gaia_source",
+  "schema_fields": ["source_id", "pf", "phot_g_mean_mag", "parallax", "parallax_error", "ag_gspphot", "mh_gspphot"],
+  "features_X": ["log10_P"],
+  "_features_note": "X is log10_P ONLY. phot_g_mean_mag, parallax and ag_gspphot are INGREDIENTS of the target abs_mag and must NEVER enter X -- abs_mag <- {G, log parallax} is definitional (R^2=1.0000, verified). The leakage gate RUNS on the declared X and must land near the Leavitt value (~0.9), not be marked None.",
+  "target_y": "abs_mag_G",
+  "completeness_policy": {
+    "pf": "required_nonnull", "phot_g_mean_mag": "required_nonnull",
+    "parallax": "required_nonnull", "parallax_error": "required_nonnull",
+    "ag_gspphot": "required_nonnull_DROP_with_count",
+    "mh_gspphot": "optional_record_null_count"
+  },
+  "extinction": {
+    "column": "ag_gspphot",
+    "_column_note": "DR3 GSP-Phot extinction. 'a_g_val' was a DR2 name; verify against the live DR3 schema or the query returns nothing.",
+    "missing_policy": "DROP rows with null ag_gspphot and record the count. NEVER COALESCE(.,0): substituting zero asserts 'no dust', pushes dusty stars faint by their true extinction, and the missingness is systematic (dustiest stars likeliest null). Optionally run a declared-extinction-map arm and publish the difference."
+  },
+  "cuts": ["parallax_over_error > 10", "pf IS NOT NULL"],
+  "_cuts_note": "S/N>10, not >5. Monte Carlo (verified): LK bias ~0.3 mag at S/N>5 exceeds the 0.25 mag Leavitt scatter; it falls under the scatter only at S/N>10. A biased slope reads as a pass while miscalibrated. Accept the smaller sample, or fit forward in parallax space; if neither, DECLARE the residual bias in writing.",
+  "parallax_zero_point": {
+    "applied": true, "value_uas": -17, "ref": "Lindegren+ 2021 (global mean)",
+    "_note": "corrected_parallax_mas = parallax - (value_uas/1000). Declared as a SIMPLIFICATION: -17 uas is a global mean of a function of magnitude, colour and ecliptic latitude, not the full Lindegren prescription."
+  },
+  "derived_columns": {
+    "abs_mag": "phot_g_mean_mag + 5*log10(corrected_parallax/1000) + 5 - ag_gspphot",
+    "log10_P": "log10(pf)",
+    "metallicity_term": "mh_gspphot (used in the P-L-Z form, or recorded if unused)"
+  },
+  "leakage_gate": {
+    "applies": true,
+    "features_tested": ["log10_P"],
+    "expected_cv_r2_approx": 0.9,
+    "_note": "Runs on X=[log10_P]; ~0.9 is Leavitt SUCCEEDING. The gate's guard job is to confirm abs_mag's own ingredients (G, parallax) are absent from X; their presence would read 1.0. Measured, never None.",
+    "scramble_null": "shuffle period<->magnitude; the recovered law must die under it"
+  },
+  "unit_of_independence": "per-star",
+  "pipeline": {
+    "_doc": "Operational knobs for run_pipeline_vectorpull (P1 Leavitt control path).",
+    "strict_non_null": ["log10_P", "abs_mag_G"],
+    "leakage_threshold": 0.99,
+    "scramble_reps": 1000,
+    "scramble_seed": 0,
+    "recovery_r2_min": 0.50,
+    "_recovery_note": "AM-LAKE-03: R^2>=0.50 is the wrong KIND of criterion (measures scatter, not recovery). P1b replaces it with slope-within-tolerance + scramble-rejected + Wesenheit-scatter-bound."
+  },
+  "selftest": {
+    "_doc": "Check-B: abs_mag is definitional in its ingredients; reconstructing it must read ~1.0, proving the gate WOULD fire if these leaked into X.",
+    "mag_col": "phot_g_mean_mag",
+    "parallax_col": "parallax",
+    "extinction_col": "ag_gspphot",
+    "parallax_zp_uas": -17
+  },
+  "run_gate": "OPEN",
+  "role": "positive control (sec.7): recover Leavitt's Law from REAL Cepheids with real extinction/metallicity/crowding/selection"
+}

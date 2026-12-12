@@ -1,0 +1,35 @@
+{
+  "_doc": "Reach-01 / Mirror A Two-Anchor Instrument Calibration Config (AM-HANDOFF-ALPOGE-01-R1).",
+  "reference_values": {
+    "poisson_mean_r": 0.3862943611198906,
+    "goe_mean_r": 0.5307,
+    "gue_mean_r": 0.5996
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "anchor1_nuclear_goe": {
+    "path": "lakes_reach01/controls/anchor1_nuclear_goe/Er166_swave_half_plus.csv",
+    "energy_col": "energy_eV",
+    "j_col": "J",
+    "parity_col": "parity",
+    "required_j": "0.5",
+    "required_parity": "+",
+    "min_levels": 50,
+    "expected_mean_r": 0.5307,
+    "min_mean_r_floor": 0.49,
+    "max_se_sigma": 3.0
+  },
+  "anchor2_chime_poisson": {
+    "path": "lakes/inputs_promoted/frb_chime_promoted.jsonl",
+    "time_field": "_raw_payload.mjd_400",
+    "repeater_field": "_raw_payload.repeater_name",
+    "exclude_repeaters": true,
+    "min_events": 100,
+    "expected_mean_r": 0.3862943611198906,
+    "max_abs_diff": 0.03,
+    "max_se_sigma": 3.0
+  },
+  "receipt_path": "receipts_reach01/mirror_a_calibration_receipt.json"
+}

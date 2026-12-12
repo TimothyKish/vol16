@@ -1,0 +1,29 @@
+{
+  "engine": "vectorpull",
+  "run_timestamp": "20261210_044507",
+  "generated_utc": "2026-12-10 04:45:08 UTC",
+  "elapsed_s": 0.94,
+  "n_targets": 3,
+  "plugins": [
+    {
+      "plugin": "report_01_summary",
+      "status": "ok",
+      "files": [
+        "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\00_summary_pull.md"
+      ]
+    },
+    {
+      "plugin": "report_02_leavitt",
+      "status": "ok",
+      "files": [
+        "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\P1_Gaia_Cepheids_leavitt.png",
+        "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\P1_Synthetic_Leavitt_leavitt.png"
+      ]
+    }
+  ],
+  "files": [
+    "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\00_summary_pull.md",
+    "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\P1_Gaia_Cepheids_leavitt.png",
+    "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol16\\reports_vectorpull\\output\\run_20261210_044507\\P1_Synthetic_Leavitt_leavitt.png"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "_doc": "C1 Pulsar Spin-Velocity POSITIVE CONTROL — restructured pipeline config. Statistic authored by Mondy (axial_alignment.py), adopted canonical. Governed by AM-COMPASS-02 Rev 2 (fold-selection amendment).",
+  "lake": "C1_Pulsar_Spin_Velocity",
+  "run_id": "C1_PULSAR_POSITIVE_CONTROL",
+  "lake_file": "C1_lake.csv",
+  "space": "S2_onsky_2D",
+  "_space_note": "RVM spin-axis PA and proper-motion PA are both PROJECTED on-sky angles. 2-D angular alignment, NOT the full S^2/S^3 compass (that is C2/C3 via vector_engine).",
+  "sources": [
+    "VizieR J/MNRAS/388/261 (Noutsos+ 2008 pulsar spin-velocity alignment)",
+    "Noutsos 2012 (arXiv:1205.2305) tables 1 & 2",
+    "VizieR J/MNRAS/364/1397 (Johnston+ 2005 polarization & proper motion)"
+  ],
+  "schema_fields": ["PSRJ", "PA_vel_deg", "PA_spin_deg", "dtheta_deg", "ux_sky", "uy_sky"],
+  "completeness_policy": {
+    "strict_non_null": ["PSRJ", "PA_vel_deg", "PA_spin_deg", "dtheta_deg", "ux_sky", "uy_sky"]
+  },
+  "statistic": {
+    "name": "rayleigh_doubled_angles",
+    "impl": "engine_vectorcompass/axial_alignment.py",
+    "definition": "S2 = |mean(exp(2i*dtheta))|, dtheta = PA(velocity) - PA(spin_axis); p_analytic = exp(-n*S2^2) with a MEASURED empirical null for small n.",
+    "aligned_vs_perpendicular": "S2 alone detects BOTH alignment and perpendicularity (axial). The mean doubled-angle phase, folded to [0,90] deg, separates them: ~0 = aligned (the KNOWN signal), ~90 = perpendicular. Recovery requires high S2 AND phase near 0.",
+    "forbidden": "mean-of-angles on PA data (meaningless under the 180-deg ambiguity)"
+  },
+  "fold_policy": {
+    "_doc": "AM-COMPASS-02 Rev 2. C1 is case-2 (axial 180). The 4-fold S4 is reported as an OPM diagnostic ONLY and is SENSE-BLIND (cannot distinguish alignment from perpendicularity from a mix).",
+    "primary_fold": 2,
+    "opm_diagnostic_fold": 4,
+    "s4_caveat": "SENSE-BLIND: 90-periodic structure only, never a demonstration of alignment"
+  },
+  "null": {
+    "construction": "measured isotropic uniform on [0,pi); axial => period pi",
+    "n_draws": 200000,
+    "seed": 0
+  },
+  "power_table_5pct_bar": {
+    "_doc": "Pre-registered BEFORE the pull (Mondy's generator; detection prob at the 5% isotropic bar). A small-n null is UNINFORMATIVE, never a refutation of the instrument.",
+    "n=20":  {"S_crit": 0.385, "f=0.3": 0.30, "f=0.5": 0.71, "f=0.65": 0.93},
+    "n=30":  {"S_crit": 0.315, "f=0.3": 0.43, "f=0.5": 0.88, "f=0.65": 0.99},
+    "n=50":  {"S_crit": 0.243, "f=0.3": 0.65, "f=0.5": 0.98, "f=0.65": 1.00},
+    "n=100": {"S_crit": 0.174, "f=0.3": 0.92, "f=0.5": 1.00, "f=0.65": 1.00}
+  },
+  "unit_of_independence": "per-pulsar (merge-joined and deduplicated by normalized PSRJ)",
+  "control_status": "OUTSTANDING — NOT blessed (AM-COMPASS-02 Rev 2): 2-fold is a null on both samples; S4 cannot bless alignment. Unsupported, not falsified.",
+  "role": "positive control: recover the known spin-velocity alignment (high S2, phase~0) before any unknown target"
+}

@@ -1,0 +1,108 @@
+{
+  "run_id": "P2_SPARC_GATE1_RESOLUTION",
+  "executed_utc": "2026-12-12T00:38:44.349538+00:00",
+  "lake": "P2_SPARC",
+  "lake_sealed_root_digest": "2528767e56f2a4c1da2591321eaa082347cd7464a7cf5c242f0f9055aa808ef0",
+  "pull_config_sha256": "03e2d8134a72568c7da42761aeb5700204f1f48055f9fed7e1bec7304ebcdc14",
+  "gates_config_sha256": "cc6821186eeda6a8b869f323866b984b7790a065468b8d4743ace28d2031ff4f",
+  "split_enforced": "train_only (test galaxies untouched)",
+  "counts": {
+    "train_rows": 1718,
+    "train_galaxies": 102,
+    "test_galaxies_heldout_untouched": 47,
+    "bic_n_galaxies_budget": 47
+  },
+  "rar_baseline_train": {
+    "g_dagger_m_s2": 1.2e-10,
+    "mean_resid_dex": -0.0058,
+    "rms_resid_dex": 0.13484,
+    "sigma_total_dex": 0.13471,
+    "mean_err_kin_dex": 0.11147,
+    "mean_err_tot_dex": 0.12671
+  },
+  "resolution_gate": {
+    "kinematic_error_only_at_n47": {
+      "sigma_intrinsic": 0.0756,
+      "sigma_total": 0.1347,
+      "ceiling": 0.3153,
+      "bars": {
+        "1": 0.0787,
+        "2": 0.1511,
+        "3": 0.2179,
+        "4": 0.2794
+      },
+      "winnable": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "verdict": "winnable with a <=4-constant law"
+    },
+    "full_mcgaugh_error_at_n47": {
+      "sigma_intrinsic": 0.0457,
+      "sigma_total": 0.1347,
+      "ceiling": 0.1153,
+      "bars": {
+        "1": 0.0787,
+        "2": 0.1511,
+        "3": 0.2179,
+        "4": 0.2794
+      },
+      "winnable": {
+        "1": true,
+        "2": false,
+        "3": false,
+        "4": false
+      },
+      "verdict": "winnable with a <=1-constant law"
+    },
+    "full_mcgaugh_error_at_n102": {
+      "sigma_intrinsic": 0.0457,
+      "sigma_total": 0.1347,
+      "ceiling": 0.1153,
+      "bars": {
+        "1": 0.0443,
+        "2": 0.0867,
+        "3": 0.1272,
+        "4": 0.1659
+      },
+      "winnable": {
+        "1": true,
+        "2": true,
+        "3": false,
+        "4": false
+      },
+      "verdict": "winnable with a <=2-constant law"
+    }
+  },
+  "leakage_audit_B1": {
+    "features_allowed": [
+      "g_bar",
+      "radius_norm",
+      "surface_brightness",
+      "gas_fraction"
+    ],
+    "threshold": 0.99,
+    "max_cv_r2": 0.851091,
+    "arms": {
+      "linear_native": 0.851091,
+      "trees_native": -0.041418
+    },
+    "verdict": "PASS"
+  },
+  "selftest_CheckB_kinematic_tautology": {
+    "features_leaked": [
+      "Vobs_kms",
+      "R_kpc"
+    ],
+    "max_cv_r2": 1.0,
+    "arms": {
+      "linear_native": 0.284713,
+      "trees_native": -0.041418,
+      "linear_log": 1.0,
+      "trees_log": 0.981776
+    },
+    "verdict": "CAUGHT (>0.99)"
+  }
+}

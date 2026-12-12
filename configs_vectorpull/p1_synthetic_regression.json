@@ -1,0 +1,23 @@
+{
+  "_doc": "P1 SYNTHETIC Leavitt first-light regression. Fully deterministic (generator seed=42, CV random_state=0, scramble seed=0), so these reproduce exactly on any platform. This is a DETERMINISM pin, not a real-data receipt.",
+  "target": "P1_Synthetic_Leavitt",
+  "synthetic": true,
+  "injected_law": {"a_true": -2.43, "b_true": -1.60, "sigma": 0.25, "n": 400,
+                   "_note": "recovered slope -2.3838 is within sampling/noise of the injected -2.43"},
+  "first_light": {
+    "n": 400,
+    "B1_max_cv_r2": 0.9329,
+    "selftest_ingredients_cv_r2": 1.0,
+    "leavitt_slope": -2.3838,
+    "leavitt_r2": 0.9338,
+    "scramble_p": 0.0
+  },
+  "tolerance": {
+    "B1_max_cv_r2": 1e-4,
+    "selftest_ingredients_cv_r2": 1e-6,
+    "leavitt_slope": 1e-4,
+    "leavitt_r2": 1e-4,
+    "scramble_p": 1e-2
+  },
+  "scope_note": "Vol 15 Vector Pull first light = this synthetic control. The real-data pull (P1 Gaia Cepheids, and the P2/SPARC science lake) is pre-registered for Vol 16."
+}

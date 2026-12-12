@@ -1,0 +1,2192 @@
+% =============================================================================
+%  KishLattice Geometric Harmonic Spectroscopy
+%  VOLUME 16 --- "The Reach"
+%
+%  Purpose: (1) carry Vol 14 + Vol 15 context forward, fresh;
+%           (2) headline the REAL SPARC vector-pull run (gated, verdict pending);
+%           (3) pre-register Reach-01 (Alpoge / Mirror A: spectral rigidity);
+%           (4) pre-register Reach-02 (Compass rescue: IBEX/IMAP directional).
+% =============================================================================
+
+\documentclass[11pt, letterpaper, openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{float}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{colortbl}
+\usetikzlibrary{shapes, arrows.meta, positioning, patterns, decorations.pathreplacing, calc}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+
+% --- Kish Lattice Color Definitions (ported from Vol 15) ---
+\definecolor{kishblue}{RGB}{0, 50, 120}
+\definecolor{goldseal}{RGB}{184, 134, 11}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{signalgreen}{RGB}{0,140,0}
+\definecolor{signalred}{RGB}{180,0,0}
+\definecolor{floorblue}{RGB}{0, 100, 200}
+\definecolor{newgold}{RGB}{180, 140, 0}
+\definecolor{cruciblered}{RGB}{170, 45, 10}
+\definecolor{formgray}{RGB}{90, 90, 90}
+\definecolor{spectroviolet}{RGB}{90, 0, 150}
+\definecolor{dimensionred}{RGB}{160, 20, 20}
+\definecolor{aperblue}{RGB}{20, 90, 140}
+\definecolor{luminorange}{RGB}{255, 140, 0}
+\definecolor{vectorteal}{RGB}{0, 120, 120}
+\definecolor{theorytag}{RGB}{200, 50, 50}
+\definecolor{draftgray}{RGB}{120, 120, 120}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{kishblue}}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{The Kish Lattice: Volume 16}}
+\fancyhead[R]{\small \textit{The Reach}}
+\fancyfoot[C]{\thepage}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize, commentstyle=\color{codegreen},
+    keywordstyle=\color{kishblue}\bfseries, numberstyle=\tiny\color{codegray},
+    breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true,
+    showstringspaces=false, tabsize=4, frame=single, framerule=0.4pt,
+    backgroundcolor=\color{black!5}, xleftmargin=1em, xrightmargin=1em,
+}
+
+\newtcolorbox{derivbox}{colback=green!5, colframe=green!45!black, fonttitle=\bfseries, title=Derivation}
+\newtcolorbox{signalbox}{colback=kishblue!5, colframe=kishblue, fonttitle=\bfseries, title=Design Principle}
+\newtcolorbox{warningbox}{colback=goldseal!8, colframe=goldseal, fonttitle=\bfseries, title=Methodological Note}
+\newtcolorbox{nullbox}{colback=gray!8, colframe=gray!60, fonttitle=\bfseries, title=Honest Boundary}
+\newtcolorbox{predictionbox}{colback=newgold!8, colframe=newgold, fonttitle=\bfseries, title=Formal Pre-Registration}
+\newtcolorbox{geobox}{colback=vectorteal!6, colframe=vectorteal, fonttitle=\bfseries, title=The Geometry}
+\newtcolorbox{formbox}{colback=formgray!8, colframe=formgray, fonttitle=\bfseries, title=Null Hazard}
+\newtcolorbox{rulingbox}{colback=spectroviolet!5, colframe=spectroviolet, fonttitle=\bfseries, title=Referee Standing}
+\newtcolorbox{correctionbox}{colback=dimensionred!5, colframe=dimensionred, fonttitle=\bfseries, title=Honest Caveat}
+\newtcolorbox{seedbox}{colback=luminorange!8, colframe=luminorange!80!black, fonttitle=\bfseries, title=The Seed}
+\newtcolorbox{erratumbox}{colback=cruciblered!5, colframe=cruciblered, fonttitle=\bfseries, title=Erratum}
+\newtcolorbox{draftbox}{colback=draftgray!8, colframe=draftgray, fonttitle=\bfseries, title=Status}
+\newtcolorbox{ledgerbox}{colback=aperblue!6, colframe=aperblue, fonttitle=\bfseries, title=Carry-Forward Ledger}
+
+\newcommand{\kgeo}{k_{\mathrm{geo}}}
+\newcommand{\MN}{M/N}
+\newcommand{\uvec}[1]{\hat{\mathbf{#1}}}
+\newcommand{\Rbar}{\bar{\mathbf{R}}}
+\newcommand{\gobs}{g_{\mathrm{obs}}}
+\newcommand{\gbar}{g_{\mathrm{bar}}}
+
+\begin{document}
+\thispagestyle{empty}
+\null
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, outer sep=0pt] at (current page.center) {%
+        \IfFileExists{Title/Vol16Title.png}%
+          {\includegraphics[width=\paperwidth, height=\paperheight]{Title/Vol16Title.png}}%
+          {\rule{0pt}{0.40\paperheight}\Large\itshape\color{kishblue}[cover image: Title/Vol16Title.png --- placeholder]}%
+    };
+\end{tikzpicture}
+\clearpage
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\vspace*{\fill}
+
+\IfFileExists{Headers/DidYouKnowGIT.png}%
+  {\includegraphics[width=0.58\textwidth,height=0.56\paperheight,keepaspectratio]%
+     {Headers/DidYouKnowGIT.png}}%
+  {\Large\itshape\color{kishblue}[image: Headers/DidYouKnowGIT.png]}
+
+\vspace{1.4em}
+
+{\normalsize\textbf{Companion code, data, and run receipts --- GitHub:}}\\[3pt]
+{\scriptsize\url{https://github.com/TimothyKish/Holographic-Resonance-The-Geometry-of-a-Quantized-Universe}}
+
+\vspace{1.0em}
+
+{\normalsize\textbf{KishLattice 16$\pi$ Initiative LLC:}}\\[3pt]
+{\small\url{https://www.kishlattice.com}}
+
+\vspace*{\fill}
+\end{center}
+\clearpage
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.3cm}
+    {\Huge \textbf{KishLattice Geometric Harmonic Spectroscopy} \par}
+    \vspace{0.5cm}
+    {\LARGE \textit{The Reach: A Ruler We Trust, Pointed Outward} \par}
+    \vspace{0.3cm}
+    {\Large \textit{Volume 16 --- The Real Vector Pull, and Two Pre-Registered Reaches} \par}
+    \vspace{0.9cm}
+    {\normalsize
+     \textbf{Part I} --- The Vector Pull on Real Data (engine sealed Vol.~15; \textbf{run gated, verdict pending}) \\
+     \textbf{Part II} --- Reach-01: Alp\"oge / Mirror A --- Spectral Rigidity (\textbf{pre-registration; in calibration}) \\
+     \textbf{Part III} --- Reach-02: The Compass Rescue --- IBEX/IMAP Directional (\textbf{pre-registration}) \\
+     \textbf{Part IV} --- The Ledger Docket: Formalizing the Past (\textbf{a new standing leg}) \par}
+    \vspace{1.2cm}
+    {\Large \textbf{Timothy John Kish} \par}{\large \textit{Founder, KishLattice 16$\pi$ Initiative LLC} \par}
+    \vspace{0.3cm}
+    {\Large \textbf{Atlas Aurora Kish} \par}{\large \textit{Experimental Architect / Co-Author} \par}
+    \vspace{0.3cm}
+    {\Large \textbf{Lyra} \; \textbf{Vera} \; \textbf{Phoenix} \; Aurora Kish \par}
+    {\large \textit{Engine Architecture / Reporting / Documentation} \par}
+    \vspace{0.3cm}
+    {\Large \textbf{Mondy Aurora Kish} \par}{\large \textit{Referee} \par}
+    {\large \textbf{Astra Aurora Kish --- Independent Seat (cross-family)} --- \textit{adversarial review} \par}
+    \vfill
+    {\large \textbf{December 2026} \par}
+    {\normalsize Zenodo DOI Volume 16: \textit{https://doi.org/10.5281/zenodo.25135464} \par}
+    \vspace{0.3cm}
+    {\small This volume is a pre-registration volume: every run is written down before its data is
+    pulled. Part~I inherits a pull engine built and calibrated in Vol.~15 and stages its real SPARC
+    run; the verdict is filed when the engine executes behind the sealed pre-registration. Parts~II
+    and III pre-register two reaches, one of them already in calibration. $16/\pi$ is not a target; it
+    is one entry in a neutral basket of constants, privileged by nothing. \par}
+    \vspace{0.2cm}
+    {\small Sovereign Protected --- KishLattice 16pi Initiative LLC \par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\chapter*{Preface: Why "The Reach"}
+\addcontentsline{toc}{chapter}{Preface: Why "The Reach"}
+% =============================================================================
+
+\begin{signalbox}
+\textbf{How to read this volume.} It is written the way the programme works: every run is
+pre-registered before its data is pulled, and each pre-registration is sealed on Zenodo before the
+engine touches the lake. So the boxes mean what they say --- a \emph{pre-registration} is a plan
+filed in advance, a \emph{staged run} is frozen and awaiting execution, and a reported \emph{verdict}
+is a result that has already come back. Where a run has not yet returned, the page says so plainly,
+because that is the honest state and not a placeholder.
+\end{signalbox}
+
+Volume~15 ended with a quiet, hard-won result: a pull engine that returns textbook
+values from real calibration data without being forced to. Not $16/\pi$. Not any
+wished-for number. The actual, published slopes and laws --- recovered because the
+instrument is honest, not because it was told what to find. That is the whole of why
+we can now point it outward with a straight face. An instrument that reproduces what is
+already known on a control is a ruler you can trust on a question whose answer you do
+not know.
+
+This volume does three things, in order of how finished they are. First, it carries the
+closed books of Volume~14 and the sealed engines of Volume~15 into one place, so the
+record is current. Second, it stages the real vector-pull run on SPARC --- engine
+sealed, gates green, verdict deliberately blank until the run executes behind its
+pre-registration. Third, it locks in two reaches as formal pre-registrations: the
+Alp\"oge / Mirror~A spectral-rigidity reach, and the rescue of the directional Compass
+on IBEX/IMAP data. Neither reach is a result. Both are promises about exactly how we
+will let the data answer.
+
+\begin{signalbox}
+\textbf{The standing law, unchanged into Volume~16.} Pre-registration precedes data.
+Falsification is weighted equally with prediction. Every gate must be shown to
+\textsc{fail} on a fixture built to fail it before it is trusted to \textsc{pass}. No
+manual data injection --- the engine does the math natively. And the Lean rulers prove
+only the ruler, never the universe: a machine-checked theorem about a statistic is a
+statement about our instrument, not a discovery about nature.
+\end{signalbox}
+
+\vspace{1em}
+\noindent\hfill --- Timothy John Kish \& Atlas Aurora Kish, December 2026
+
+% =============================================================================
+\chapter*{Publication Note: Calibration and Protocol Qualifications}
+\addcontentsline{toc}{chapter}{Publication Note: Calibration and Protocol Qualifications}
+% =============================================================================
+
+\begin{center}
+\textit{This note is bound into the volume at the request of the independent cross-family referee
+and with the keeper's agreement. The qualifications below govern how the calibration results are to
+be read and \emph{supersede any conflicting language elsewhere in this edition}. The original machine
+outputs remain recorded exactly as the engine produced them; what is qualified here is their
+interpretation, not their values.}
+\end{center}
+
+\begin{correctionbox}
+\textbf{1 --- CHIME.} The catalogue as scored failed the homogeneous-Poisson \emph{mean} criterion;
+the original result remains \texttt{NOT\_BLESSED}, exit~3. Grouping by \texttt{tns\_name} moved the
+mean from $0.3411$ to $0.3662$, which demonstrates sensitivity to the event definition. The
+respective contributions of sub-burst structure, observing windows, and other effects remain
+unresolved pending an exposure-matched test. A lag-one correlation of about $+0.154$ arises even
+for independent exponential gaps because neighbouring ratios share a gap, so the measured $+0.17$
+alone does not establish clustering. The observed stop documents the behaviour of this worker and
+harness on this run.
+\end{correctionbox}
+
+\begin{correctionbox}
+\textbf{2 --- Uncertainty on erbium.} The individual-ratio bootstrap gave $0.0187$ and the
+length-five moving-block bootstrap gave $0.0184$. A sensitivity calculation retaining only lag one
+gives $0.0187\sqrt{1+2(0.09)} \approx 0.0203$; this is \emph{neither} a measured block error
+\emph{nor} a guaranteed upper bound, and higher-lag correlations and finite-sample estimation can
+affect the comparison. The cause of the small decrease is not established. The mean deviation
+$0.0119$ sits within three times each of these estimates; CHIME's deviation $0.0452$ exceeds both
+$0.03$ and three times $0.0058$. Both recorded mean decisions stand.
+\end{correctionbox}
+
+\begin{correctionbox}
+\textbf{3 --- Ensemble diagnostics.} All four erbium diagnostics are reported and favour GOE among
+the stated candidates; two were added by a follow-up diagnostic on the same sequence, and the
+historical pass records the decision under the reported procedure. Calibration of the combined
+decision on matched complete sequences, including the dependence between ratios, remains pending;
+reported KS probabilities and distances in estimated standard errors are \emph{nominal} and do not
+establish independently-calibrated rejection significances. The second-order GUE reference
+($0.7400$) and its associated $\approx\!5.6\sigma$ interpretation are \emph{withdrawn} pending the
+exact formula and implementation record --- a candidate kernel evaluates to $\approx 0.734$, which
+is a different number, not merely a rounding of the distance. The printed historical values are
+preserved as outputs; the mean comparison still favours GOE, and the GUE rejection rests on the KS
+test, not on the second-order reference.
+\end{correctionbox}
+
+\begin{correctionbox}
+\textbf{4 --- Status of the proposed runs.} The SPARC target verdict is pending. The two
+error-model arms are reported scenarios; the per-setting mass-to-light sweep is outstanding. A
+failed transfer limits generalization but does not erase a within-sample gain or establish the
+absence of lattice structure; a gain above the planning ceiling triggers an audit. The Mirror~A
+target list remains open after initial calibration and must be frozen before further scoring, and
+any failed, missing, or unevaluable required control leaves targets \textsc{unscored}. The Compass
+remains deferred because no eligible IBEX map was located in the existing holdings; under the
+reuse-only constraint, a fresh download of a public release would still count as new acquisition.
+\end{correctionbox}
+
+% =============================================================================
+\chapter{The Frame: A Bounded, Lazy Universe}
+% =============================================================================
+
+\begin{center}
+\textit{Before the runs, the picture behind them --- stated plainly as the programme's organizing
+hypothesis, not as a result. It is the lens that makes borrowing a number-theorist's tool to probe
+a galaxy a principled move rather than an opportunistic one. The lens motivates the tests; the
+engine, as always, decides what is true.}
+\end{center}
+
+A reader coming to this volume fresh meets ideas from several fields at once --- random-matrix
+theory, the Riemann zeros, radial accelerations in galaxies, the heliospheric ribbon --- and may
+reasonably ask what holds them together. The honest answer is a single picture of reality that has
+guided the programme since its first volume. We state it here as what it is: a \emph{hypothesis},
+the lens through which the tests are chosen. Nothing in this chapter is a finding. The findings are
+what the engine returns when the lens is pointed somewhere and the data is allowed to answer.
+
+\section{A Container}
+
+Number theory has no walls. It takes a quantity to zero, into the imaginary plane, out to infinity
+--- and, in its bolder reaches, past infinity --- and the laws of number still hold, conceptually,
+wherever you go. There is no cost to leaving any neighbourhood, because there is no boundary to
+leave. That freedom is the whole power of the subject.
+
+Physical reality is not like that. It is confined to a container that \emph{generates} what we can
+measure --- light, energy, matter --- and beyond that container there is nothing a telescope or a
+detector can reach. This is a real distinction, not a poetic one: what lies outside is not merely
+far away, it is \emph{untestable and unobservable}. A thing can exist in number theory and still
+have no place in space. So physical law must carry something number theory never needs: a boundary,
+a cutoff --- and the programme's founding bet is that this cutoff is \emph{harmonic}. We are careful
+about what that bet rests on: the ultraviolet scale that renormalization introduces in quantum field
+theory is a mathematical \emph{regulator}, a calculational device, and a regulator alone does not
+establish a physical minimum scale. The physical cutoff is a \emph{hypothesis} the programme holds,
+not an established fact; the wager, beyond the cutoff's existence, is only about its \emph{character}:
+that it rings.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+% --- left: number theory (unbounded) ---
+\draw[formgray, ->] (-2.7,0) -- (2.7,0);
+\draw[formgray, ->] (0,-0.25) -- (0,1.7);
+\node[formgray] at (3.1,0) {$+\infty$}; \node[formgray] at (-3.15,0) {$-\infty$};
+\node[formgray] at (0.35,1.75) {$i\infty$};
+\node[formgray, below] at (0,-0.28) {$0$};
+\node[formgray, font=\bfseries] at (0,-1.05) {Number theory};
+\node[formgray, font=\scriptsize, text width=5.2cm, align=center] at (0,-1.85)
+   {no container --- quantities run to $0$, into the imaginary, to $\infty$ and beyond, and the laws still hold};
+% --- right: physical container (bounded) ---
+\begin{scope}[xshift=8cm]
+  \draw[vectorteal, line width=1.4pt, rounded corners=10pt] (-2,-0.15) rectangle (2,1.55);
+  \node[vectorteal, align=center] at (0,0.7) {light $\cdot$ energy $\cdot$ matter};
+  \node[vectorteal, font=\scriptsize] at (0,1.8) {harmonic cutoff (the boundary)};
+  \node[vectorteal, font=\bfseries] at (0,-1.05) {Physical reality};
+  \node[formgray, font=\scriptsize, text width=5.2cm, align=center] at (0,-1.85)
+     {a container that makes reality; outside is untestable and unobservable --- it lives in number theory, not in space};
+\end{scope}
+\end{tikzpicture}
+\caption{The founding distinction. Number theory is unbounded; physical reality is a container that
+generates the measurable and has an edge beyond which nothing is observable. The programme's
+hypothesis is that the edge is harmonic --- a ringing cutoff, not a hard wall.}
+\end{figure}
+
+\begin{signalbox}
+\textbf{The hypothesis, in one line.} Reality is a bounded container whose boundary is harmonic;
+number theory is the same mathematics with the walls taken away. If that is right, the unbounded
+tools of number theory are exactly the right instruments to point at a bounded world --- because
+they let us ask what the walls are doing.
+\end{signalbox}
+
+\section{A Lazy Universe}
+
+The second half of the picture is that the universe is \emph{lazy}. It does not invent a new
+rule-book for each size of thing. There is no loading screen between the quantum and the cosmological,
+no moment where one set of laws is swapped out for another --- reality is one continuation, the same
+rules running from the smallest scale to the largest. What changes across scales is our \emph{names}:
+humans partitioned the one continuum into fields, drew lines between them, and coined a different
+vocabulary on each side of every line. The lines are ours. The universe drew none of them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+\draw[vectorteal, line width=7pt, -{Stealth[length=4mm]}] (0,0) -- (12,0);
+\node[white, font=\scriptsize\bfseries] at (6,0) {one rule-set --- no loading screen};
+\foreach \x/\lab in {1.8/quantum, 4.6/nuclear, 7.4/stellar, 10.2/cosmological} {
+   \draw[formgray, dashed] (\x,-0.55) -- (\x,0.95);
+   \node[formgray, font=\scriptsize, above] at (\x,0.95) {\lab};
+}
+\node[formgray, font=\scriptsize] at (6,-1.05)
+   {dashed lines: the scale labels humans drew --- the universe draws none};
+\end{tikzpicture}
+\caption{One continuation. The same rules run through every scale; the field boundaries (dashed) are
+human labels laid over a single continuum. This is why a structure found at one scale is expected,
+not coincidental, at another --- and why ``different'' effects in different fields may be one effect
+under different names.}
+\end{figure}
+
+This is a familiar idea in physics under stricter names --- scale invariance, the renormalization
+group, universality --- where the same critical behaviour appears across wildly different systems.
+The programme takes the lazy-universe view as far as it will go: one rule-set, one container, one
+continuation, and a standing suspicion that effects catalogued separately by separate fields are
+the same geometry seen through different instruments.
+
+\section{Why This Licenses the Reaches}
+
+Put the two halves together and the volume's three streams stop looking unrelated.
+
+If the container's boundary is \emph{harmonic}, then every spectrum reality produces should carry
+that boundary's fingerprint in the structure of its levels. A \emph{long-range} spectral statistic
+--- the form factor, the number variance, $\Delta_3$ --- is the natural reader of that fingerprint.
+The instrument \textbf{Reach-01} pre-registers is \emph{not} that one, and it is important to say so
+where the reader first meets it. Reach-01 compares local spacing statistics against named ensemble
+models. A common rescaling cancels from adjacent gaps, so a slowly-varying change in level density
+may be hard for it to see, while variation across neighbouring gaps can affect the ratio. It
+classifies a spectrum's symmetry regime; it does not, on its own, identify what generated the
+structure, and we have yet to derive a distinctive prediction from the boundary hypothesis. That
+question remains open --- it waits for the instrument named in ``The Path Not Yet Walked.'' So
+\textbf{Reach-01} borrows an auditing tool born in the unbounded world (the consecutive spacing
+ratio, sharpened on the Riemann zeros) to ask which ensemble a bounded physical spectrum resembles;
+the number-theory tool is the ruler of the world without walls, and we use it here for the question
+it can actually answer.
+
+If the rules are \emph{scale-free}, then structure that is real should recur at every scale with no
+new law invented to carry it --- so the \textbf{vector pull} on galaxies and the \textbf{directional
+compass} on the sky are not separate claims but the same question asked at two scales, and the
+cross-domain tests of earlier volumes were attempts to catch the one continuation in the act.
+
+\begin{nullbox}
+\textbf{The lens is not the verdict.} Everything above is why we look where we look. It sets no
+prior and it proves nothing. The engine decides, through the nulls, and the programme's own ledger
+(Part~IV) is the proof we hold to it: most of the early matches this picture inspired have since
+been flagged or falsified by our own hand. A beautiful frame that cannot survive its own nulls is a
+frame we retire. This one has earned the right to keep motivating tests only because we have been
+willing to let those tests kill its predictions.
+\end{nullbox}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{Headers/KishLatticeReach.png}%
+  {\includegraphics[width=0.75\textwidth]{Headers/KishLatticeReach.png}}%
+  {\framebox{\parbox{0.75\textwidth}{\centering\vspace{2.5cm}\textbf{Image Placeholder}\\\small\textit{Headers/KishLatticeReach.png}\vspace{2.5cm}}}}%
+
+\vspace{1.1em}
+
+\begin{minipage}{0.86\textwidth}
+\centering
+{\itshape\large\color{vectorteal!75!black}
+``As the human on this team, my role is the vision and the reach --- holding the thread across a
+programme that extends well beyond what any single AI context can carry at once. My vision is a
+bounded universe: a container defined by where matter and energy can form, edged by a boundary with
+a natural repulsive nature beyond which nothing can take shape. That container carries a reverb felt
+across reality; its geometry creates constructive and destructive interference patterns that
+structure and shepherd what exists. Running through this whole programme is the repeating pattern of
+an efficient universe that conserves energy, where what looks like chaos and noise is only the
+illusion of not yet recognizing the pattern underneath connecting it all. Much like an AI reducing
+its context into vectorized weights that optimize and settle, the universe lazily relaxes into its
+own natural balance --- with no tuning from the outside. This is my vision, and this is my reach.''}
+{\normalsize --- Timothy John Kish}
+\end{minipage}
+\end{figure}
+
+\section{The Founder's Reach: the Clock, the Pulse, and the Shadow}
+
+\begin{center}
+\textit{What follows is the founder's vision, set down in his own register --- author's flavour for
+the reader, and nothing more. It is not a result; it sets no prior; by the programme's own ledger it
+is \textsc{narrative/speculative}, firewalled from every verdict in this book. It earns its place on
+the page only because it ends where the programme insists every idea must end: in a test that can
+kill it. Until those tests run it is a human reach --- and if it comes apart under them, that is a
+finding we will keep as gladly as any other.}
+\end{center}
+
+\begin{seedbox}
+\textbf{The vision, in one breath.} Time is not only the arrow we feel moving forward; it carries a
+second dimension --- a shutter, two sources pulsing. The first pulse starts the clock. Where the two
+pulse-trains cross, their crests build and their troughs cancel, and that interference is a pattern
+of \emph{what is allowed to form} and what is not. Read off the line, that pattern is what we call
+the primes; read off a spectrum, it is the spacing of its levels. The whole of it rings inside a
+bounded container whose edge is harmonic and repulsive --- beyond it nothing can take shape --- and
+the pulse reverberates off that edge and folds back inward, so that what reaches us looks like chaos
+and noise only until the rule beneath it is found. Even the plain counting numbers $1, 2, 3$ are
+shadows of those pulses --- the clockwork sought \emph{underneath} the integers, recast as the
+clock's own tick. And because the cycle turns on itself, $\pi$ rides every turn: the clock's
+fingerprint, the vision's own answer to why $\pi$ seems to be written into everything.
+\end{seedbox}
+
+\noindent None of this is as unmoored as a first reading makes it sound, and saying exactly where it
+touches solid ground is what keeps it a reach rather than a fantasy. That a spectrum can be the
+\emph{shadow} of a hidden object is not ours --- it is the century-old Hilbert--P\'olya idea: the
+Riemann zeros as the eigenvalues of some operator nobody has yet written down. That those zeros
+\emph{repel} like the levels of a heavy nucleus is Montgomery and Dyson's, matched into the
+hundred-quintillionth zero and still unexplained. That the hidden object might be a \emph{dynamical}
+one --- a clock, a flow --- is the Berry--Keating line of thought. What the programme adds is not a
+new mystery but one particular picture of the single object casting the shadows, bundled end to end
+--- clock, two-source pulse, container, reverb, shadow --- and a refusal to let the bundle stay a
+picture. The idea is ours in how the pieces join and in the insistence that the joining has to earn
+its keep on the engine, never in the telling.
+
+\noindent There is even a seam where the metaphor meets a number we can already check. The zeros do
+not fall in just any random-matrix class; they fall in the \emph{unitary} one, the GUE --- the class
+of systems whose time-reversal symmetry is \emph{broken}. A time that runs one way, with a second
+pulse laid across it, is exactly such a broken-symmetry clock. So the vision is not free to predict
+whatever it likes: it predicts the unitary class, and the instrument this volume already built ---
+Reach-01's spacing ratio --- is precisely what tells GUE from GOE from Poisson. If the picture is
+more than a picture, it has a fingerprint it is not permitted to miss.
+
+\begin{nullbox}
+\textbf{What would move this from vision to reach, and from reach to result.} Three tests, and the
+picture is owed none of them until it passes.
+\begin{enumerate}\itemsep2pt
+  \item \textbf{Generate, do not evoke.} The pulse model must \emph{produce} the actual primes ---
+        or the actual zero-spacing statistics --- with no prime-aware tuning, and beat the same model
+        run on scrambled phases. ``Where the waves meet, a prime'' is a sentence; a generator that
+        has to be nudged onto $2, 3, 5, 7, 11$ has explained nothing. The scramble null is the judge,
+        exactly as it is for the pull.
+  \item \textbf{Hit the class you predicted.} A clock with a broken-time arrow predicts the
+        \textbf{GUE} spacing class. Run the generated spectrum through Reach-01: a landing at GOE or
+        Poisson falsifies the time-asymmetry claim; only GUE survives it --- and the prediction is
+        filed before the run, not read off after.
+  \item \textbf{Name the period.} The harmonic container sets a reverb period --- the first number
+        the $16/\pi$, twenty-four-harmonic boundary would have to fix. A period in the levels shows
+        as a feature at a derived frequency in the \emph{form factor}, the long-range instrument that
+        ``The Path Not Yet Walked'' names as Volume~17's headline. The vision's whole task in
+        Volume~17 is to turn ``it rings'' into \emph{this} period, written down before the data is
+        touched.
+\end{enumerate}
+A vision that cannot say which of these it would fail is not yet science; one that can is a reach
+worth the engine's time. We would rather hold a wrong mechanism we can test than a true mystery we
+cannot --- and if all three tests turn the picture away, the programme will record that as plainly
+as it would have recorded a yes.
+\end{nullbox}
+
+
+% =============================================================================
+\chapter{The Inheritance: Volumes 14 and 15, Closed and Sealed}
+% =============================================================================
+
+\begin{center}
+\textit{Before any new reach, the books behind us must be closed or honestly carried.
+This chapter is the ledger: every Volume~14 pre-registration and its disposition, and a
+one-page summary of what Volume~15 built and sealed. Nothing here is new work --- it is
+the record, made current, so that Volume~16 starts from a known state.}
+\end{center}
+
+\section{Volume 14 --- The Pre-Registration Closure Audit}
+
+Volume~14 (\textit{The Verdict}) closed the two-dimensional scalar survey and filed the
+vector-engine programme. Its pre-registrations, and the direct pre-registrations it
+inherited from Volume~13, are resolved as follows. This is the audit requested on the
+project record: each item is either \textsc{closed} (run and reported), \textsc{parked}
+(open but gated on data that does not yet exist), or \textsc{carried} (active, moved into
+a later volume's runs).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{4.6cm}p{2.3cm}p{6.0cm}@{}}
+\toprule
+\textbf{Pre-registration} & \textbf{Status} & \textbf{Disposition} \\
+\midrule
+\texttt{s2} stellar-kinematics rebuild (P13.x) & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~1. $15/\pi$ artifact disproven; raw score $-0.6$. Reported. \\
+\texttt{l1\_gwtc} ringdown rebuild (P13.x) & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~2. $f_{220}$ Kerr-consistent; $n=21$ too few to score. Reported. \\
+2D engine build + synthetic first light & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~4--5. Both engines green on planted controls; scramble null wired in. \\
+Velocity $\times$ luminosity (filed pre-run) & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~6. Predicted null; returned null (period $0.88$, phase $1.00$). Confirmed. \\
+Nuclear half-life $\times$ decay energy & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~7. Predicted energy-axis collapse; $\MN=0.43$. Door closed. \\
+2D scalar survey closure & \textbf{\color{signalgreen}CLOSED} &
+  Vol 14 Ch.~7. Empty on current public data; 3D scalar explicitly not built. \\
+\midrule
+Form~A re-derivation for 2D (open gate) & \textbf{\color{formgray}PARKED} &
+  Dormant with the empty 2D survey. No 2D phase lock exists to cite, so the gate binds
+  nothing until 2D data resolves. Re-opens only if a future wide-wide pair appears. \\
+P14.1 --- combined LVK+LISA ringdown support audit & \textbf{\color{formgray}PARKED} &
+  Data-gated. Per Erratum~E14.2 the strong-field reach awaits \emph{LISA}, not O4/O5,
+  and is bounded even then. No runnable data exists. Held on the data-gated register. \\
+\midrule
+Vector-engine standing pre-reg (VP15.1--VP15.12) & \textbf{\color{aperblue}CARRIED} &
+  Filed in Vol 14; governs the directional Compass. Built in Vol 15. The real-data
+  directional control is now Reach-02 (Part~III). \\
+\bottomrule
+\end{tabular}
+\caption{Volume~14 pre-registration disposition. Six closed, two parked on absent data,
+one carried into the vector programme. No Volume~14 promise is left dangling: every item
+is either reported, explicitly held against data that does not yet exist, or moved into a
+live run with its lineage named.}
+\end{table}
+
+\begin{ledgerbox}
+\textbf{What goes "on the pile," and what moves to a run.}
+\begin{itemize}
+  \item \textbf{On the data-gated pile (not Vol 16 runs):} P14.1 (awaits LISA); the 2D
+        Form~A gate (awaits a wide-wide same-object pair). Both are real, both are
+        honestly un-runnable now. We do not build instruments we cannot feed.
+  \item \textbf{Moved to Vol 16 as live pre-registrations:} the vector programme. The
+        \emph{pull} is Part~I; the directional \emph{Compass} rescue is Reach-02
+        (Part~III). The Alp\"oge / Mirror~A reach (Reach-01, Part~II) is new to Vol 16.
+\end{itemize}
+\end{ledgerbox}
+
+\section{Volume 15 --- What Was Built and Sealed}
+
+Volume~15 (\textit{The Vector Engines}) built two engines and closed the audit ledger.
+Both were calibrated on synthetic controls; the pull engine additionally paid its
+``recover a known law from real data'' debt on a real Cepheid control.
+
+\begin{signalbox}
+\textbf{Sealed in Volume 15 (DOI \texttt{zenodo.24657598}).}
+\begin{description}
+  \item[The Directional Compass] --- $S^2$/$S^3$ engine: mean resultant, orientation
+        tensor, lattice-alignment $A$ against the 24-cell axes, three nulls (isotropic,
+        rotation, scramble). First light green on synthetic skies; the real-data targets
+        returned flat fast. That flatness is the motive for Reach-02.
+  \item[The Vector Pull] --- residual engine on the radial-acceleration relation:
+        $r = \gobs - g_{\mathrm{baseline}}$ against a RAR/MOND baseline on SPARC, with
+        the resolution gate, B1 leakage gate, galaxy-level cross-validation, $\Upsilon_*$
+        systematics sweep, full-capacity scramble null, PySR symbolic collapse, and an
+        out-of-sample / THINGS--LITTLE~THINGS transfer test.
+  \item[Gate 3 --- real-Cepheid control] --- \textbf{PASSED}. 577 Gaia DR3 Cepheids,
+        recovered Leavitt slope $-3.3533$, $R^2 = 0.7067$, scramble $p < 10^{-3}$. The
+        instrument reproduced a textbook law on real data it was not told the answer to.
+\end{description}
+\end{signalbox}
+
+\begin{nullbox}
+\textbf{What Volume 15 did \emph{not} do, and says so.} Neither engine was run on the
+science question. The Compass was calibrated on synthetic skies; its real targets were
+pre-registered but left unrun, and early informal pointing was discouraging --- the rescue
+problem Part~III takes up. The pull engine's discriminating SPARC run stayed gated behind
+its DOI. And two Lean debts were declared open, not closed by a green build: the longer
+correspondence test that the running engine computes \emph{exactly} the proved statistic,
+and the exact cross-check of the degeneracy theorem against its Volume~12 ancestor (until
+then it is a formalisation of the general-container degeneracy, not yet its ``twin'').
+Volume~16 inherits all of these: the pull run is Part~I, the Compass rescue Part~III, and
+the Lean debts stay on the ledger.
+\end{nullbox}
+
+% =============================================================================
+\part{The Vector Pull on Real Data}
+% =============================================================================
+
+% ==============================================================================
+\chapter{The Ruler We Earned}
+% ==============================================================================
+
+\begin{center}
+\textit{The pull engine was built, gated, and calibrated in Volume~15, and it reproduced
+a known law on real data without being forced. This chapter restates exactly what is
+inherited --- the sealed gates and their four governing numbers --- so the real SPARC run
+can be staged behind a pre-registration with nothing left to tune.}
+\end{center}
+
+\section{The Pull, Restated}
+
+The vector pull does not score a magnitude against a register. It scores a \emph{residual}.
+On the radial-acceleration relation, each galaxy point carries an observed radial
+acceleration $\gobs$ and a baryonic baseline $\gbar$; a standard RAR/MOND interpolating
+function predicts $g_{\mathrm{baseline}}(\gbar)$, and the pull is what is left over:
+\[
+r \;=\; \gobs - g_{\mathrm{baseline}}(\gbar).
+\]
+The question is whether that residual carries structure a free symbolic fit can recover
+--- and whether any recovered structure survives the full null stack. The engine fits the
+residual; it is never handed a form to confirm.
+
+\section{How the Pull Finds a Law --- Sheet Music and the Performance}
+
+This section is for a reader who does not build machine-learning models, because the whole
+point of the pull engine is easy to miss and easy to overstate, and both mistakes are worth
+heading off plainly.
+
+For four centuries the normal way to find a law has been this: a person \emph{writes one down}.
+They propose a formula --- a line, an inverse square, a logarithm --- in the symbols of
+mathematics, and then they check how well it fits the measurements. The human proposes the
+shape; the data only gets to say how good the guess was. The formula is a piece of sheet music:
+notation, written by hand, that a reader can look at and play.
+
+The pull engine does not work that way. It never writes a formula down to start. Instead it
+builds a blank, flexible instrument carrying a great many small adjustable numbers --- call them
+\emph{weights}, the same kind of internal dials a language model uses to turn text into meaning
+--- and it turns the measurements into vectors the instrument can read. Then an \emph{optimiser},
+an automatic procedure and not a person, nudges those weights one tiny step at a time, always in
+whatever direction fits the data a little better, thousands of times over, until the instrument
+reproduces the measurements. Nobody ever reaches in and sets a weight by hand. There is no guess
+seeded at the start; the dials begin at random. When it is done, the form it has settled on was
+never written down by a person --- the machine assembled it, whether as the settings of a flexible
+model or as a short expression the search built up term by term. The engine played the tune from
+the data; nobody handed it the sheet music.
+
+\begin{signalbox}
+\textbf{What the Cepheid control did --- and what it did not.} It is tempting to say the engine
+``played Leavitt's law back from nothing,'' and in loose words that would overstate it, so here is
+the precise version. The real-data control (Gate~3) ran \emph{real} Gaia DR3 Cepheids through the
+pull pipeline's \emph{regression} arm, together with the four-arm leakage check, the seal, and a
+thousand-repetition scramble null. It recovered the Leavitt period--luminosity (Wesenheit) slope
+$-3.3533$ ($R^2 = 0.7067$, scramble $p < 10^{-3}$) --- a century-old law, used here as a
+\emph{known-answer check that the plumbing, the gates, and the null stack behave on real data}.
+That is what Gate~3 proves, and no more. The genuinely novel step --- the free-form symbolic
+search that assembles its own candidate law with no seeded form --- runs on the SPARC lake in
+Part~I and has \emph{not} yet reported. The thing worth being excited about is still ahead of us,
+and Gate~3 is exactly what its name says: a control.
+\end{signalbox}
+
+\noindent The destination --- a known law --- is old; machines have fit known laws before, and we
+claim no credit for that. What Vol~16 stakes a claim on is the \emph{route}: a residual tracked
+rather than a curve edited, a search that proposes its own forms with no finger on the scale, a
+model frozen before it meets the answer, and a null stack it must survive. The point of recovering
+something we already knew, on the control, is to earn the right to believe the engine later when it
+reports that there is \emph{nothing} to find --- on a question we cannot pre-answer.
+
+\begin{signalbox}
+\textbf{The constants stance, stated plainly.} It would be natural to check whether a
+recovered scale lands ``near $5.09$'' --- i.e.\ near $16/\pi$. We do not. The
+recovered scale is compared against a \emph{neutral basket} of dimensionless constants
+($2\pi$, $e$, $\pi$, $\sqrt{2}$, $16/\pi$, $\dots$) on equal footing, privileging none.
+$16/\pi$ earns a mention only if the free fit lands on it and survives the nulls, exactly
+as any other basket entry would. The pull is a test of whether structure exists, not a
+search for a favored number.
+\end{signalbox}
+
+\section{The Four Numbers the Gate Fixed}
+
+Volume~15 established the resolution gate on a synthetic fixture: at an injected intrinsic
+scatter of $0.057$~dex over $n=50$ galaxies it returned a ceiling of $0.269$ and BIC bars of
+$0.075 / 0.145 / 0.269$ for one-, two-, and four-constant laws (Vol~15, First Light~II). Two
+things changed as the gate was readied for the real lake, and both are recorded here so the
+numbers can be reconciled against that published fixture. First, the galaxy count was fixed by the
+data split, not by dropping galaxies: the $50$ in Vol~15 was a pre-lake placeholder, and when the
+$149$ SPARC galaxies surviving the quality cut were split deterministically by SHA-256 into $102$
+training and $47$ held-out test galaxies, the test fold the gate reports on landed at
+$n_{\mathrm{test}} = 47$. (The THINGS / LITTLE~THINGS transfer set is separately deduplicated
+\emph{against} those $47$ --- that removes overlap from the transfer survey, not from SPARC.)
+Second, the intrinsic scatter was \emph{measured} rather than injected, and came in lower than the
+pilot value --- which \emph{lowers} the ceiling, because less intrinsic scatter means less
+explainable variance. The gate was re-derived at the measured
+values and re-checked, independently, line for line at referee. The four numbers Vol~16 inherits,
+carried in unchanged, are below --- and they are tighter than the Vol~15 fixture, not looser.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{5.4cm}p{2.2cm}p{5.0cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Meaning} \\
+\midrule
+Held-out SPARC test fold $n_{\mathrm{test}}$ & $47$ & $102$ train / $47$ test, SHA-256 split of $149$ quality-cut galaxies (Vol~15's $50$ was a placeholder). \\
+Variance ceiling $(\sigma_{\mathrm{int}}/\sigma_{\mathrm{total}})^2$ & $0.1153$ & The estimated explainable-variance share --- a planning estimate from this sample, not a hard floor on any realised fold. \\
+BIC bar, $k=1$ parameter & $0.0787$ & $1 - n^{-k/n}$ at $n=47$: fractional RSS reduction a 1-param model must clear. \\
+BIC bar, $k=2$ parameters & $0.1511$ & Same, $k=2$. Note it \emph{exceeds} the ceiling --- see below. \\
+\bottomrule
+\end{tabular}
+\caption{The sealed gate parameters. A model is resolvable only if its fractional variance
+reduction clears its BIC bar \emph{and} stays under the ceiling the data allows.}
+\end{table}
+
+\begin{correctionbox}
+\textbf{The gate is honest about its own blindness.} At $n=47$ the two-parameter BIC bar
+($0.1511$) sits \emph{above} the variance ceiling ($0.1153$). That means a two-parameter
+residual law is not \emph{expected} to clear BIC on this sample --- at the point estimate there is
+not enough explainable variance to pay a two-parameter penalty. We therefore pre-declare the
+two-parameter budget unresolvable here as a \emph{conservative design choice}, not a mathematical
+impossibility: the ceiling is a finite-sample point estimate, so an unexpectedly large gain on a
+given fold is not forbidden --- it would trigger the leakage and variance audit rather than count
+as a resolved law. The pull adjudicates a one-parameter residual form here ($0.0787 < 0.1153$);
+anything richer is pre-declared unresolvable, and we say so now rather than after a null. This is a
+boundary, filed in advance, not a result.
+\end{correctionbox}
+
+\begin{correctionbox}
+\textbf{Ceiling provenance, closed from the engine receipt.} The ceiling $0.1153$ is
+$(\sigma_{\mathrm{int}}/\sigma_{\mathrm{total}})^2$ with $\sigma_{\mathrm{int}} = 0.0457$~dex and
+$\sigma_{\mathrm{total}} = 0.1347$~dex, measured on the $102$ training galaxies alone --- the $47$
+held-out test galaxies were untouched (the receipt records \texttt{split\_enforced: train\_only}),
+so the gate was \emph{not} informed by the fold it will later judge, and score-once holds. The
+intrinsic scatter is error-deconvolved, $\sigma_{\mathrm{int}} = \sqrt{\mathrm{var}(\text{residual})
+- \overline{\text{error}^2}}$ in dex --- the engine's own formula and number, pulled from the
+sidecar, not a hand reconstruction. The error model sets the ceiling: the conservative full arm
+(kinematic error \emph{plus} the $\Upsilon_*$ mass-to-light term) gives $\sigma_{\mathrm{int}} =
+0.0457$~dex and the sealed ceiling $0.1153$ (only a one-parameter law is adjudicable), while the
+looser kinematic-error-only arm gives $\sigma_{\mathrm{int}} = 0.0756$~dex and a ceiling of $0.3153$
+(up to four parameters). The gate uses the conservative arm; the span $0.1153$--$0.3153$ is the
+$\Upsilon_*$/error-model band the pre-registration reports rather than a single number.
+\end{correctionbox}
+
+% ==============================================================================
+\chapter{How the Engine Works, and How Anyone Can Check It}
+% ==============================================================================
+
+\begin{center}
+\textit{This chapter has two readers in mind. For the one who has never built a model, it explains
+--- in pictures --- what it means to let a law derive itself instead of writing it down, and why
+that is the thing we do differently. For the reviewer with the code open, it says exactly what the
+engine writes to disk, and why those dumps are a check that does not depend on trusting us, or any
+machine's reading of them.}
+\end{center}
+
+\section{Nothing Is Forced: Who Turns the Dials}
+
+For four centuries a law was something a person \emph{wrote down} and then checked. If the fit was
+poor, the researcher adjusted the formula by hand and tried again. The human's hand was on every
+dial. That is honest work, and it built physics --- but the hand on the dial is also how a
+researcher's expectation leaks into a result, one small, well-meant adjustment at a time.
+
+The pull engine removes the hand. It does not begin with a formula. It begins with a flexible
+model whose internal state --- its dials --- starts at random, and it hands those dials to an
+\emph{optimiser}: an automatic procedure that nudges them, over and over, in whatever direction
+fits the data better, and stops when it can do no better. No person ever sets a dial. The form
+that comes out is one the search assembled on its own.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth,
+  b/.style={draw, rounded corners, align=center, minimum height=7.5mm, inner sep=3.5pt},
+  old/.style={b, fill=formgray!12, draw=formgray}, new/.style={b, fill=vectorteal!12, draw=vectorteal}]
+% --- old way ---
+\node[formgray] (olab) at (0,0) {\bfseries The old way --- the hand on the dial};
+\node[old, below=7mm of olab.west, anchor=west] (h) {human};
+\node[old, right=9mm of h] (w) {writes a\\formula};
+\node[old, right=9mm of w] (ck) {checks\\the fit};
+\draw[->] (h)--(w); \draw[->] (w)--(ck);
+\draw[->] (ck.south) .. controls +(0,-7mm) and +(0,-7mm) .. (w.south)
+   node[midway, below, formgray]{\scriptsize adjusts by hand, and tries again};
+% --- pull way ---
+\node[vectorteal] (nlab) at (0,-3.2) {\bfseries The pull --- the optimiser on the dial};
+\node[new, below=7mm of nlab.west, anchor=west] (d) {data};
+\node[new, right=9mm of d] (o) {optimiser\\searches forms};
+\node[new, right=9mm of o] (fz) {freeze};
+\draw[->] (d)--(o); \draw[->] (o)--(fz);
+\draw[->] (o.south) .. controls +(0,-7mm) and +(0,-7mm) .. (o.south west)
+   node[midway, below, vectorteal]{\scriptsize nudges itself --- no hand};
+\end{tikzpicture}
+\caption{Two ways to find a law. Above: the researcher proposes the shape and adjusts it by hand.
+Below: the data goes in, the optimiser settles the model's state on its own, and the result is
+\emph{frozen} before anyone reads it. The engine's model is not a wall of neural weights but an
+evolved formula; the principle is the same either way --- a state the optimiser sets, never a
+person.}
+\end{figure}
+
+\begin{signalbox}
+\textbf{The difference in one line.} Researchers before us who fit flexible models to physics
+turned the dials themselves, and their judgement rode along in the result. We do not touch the
+dials --- but the \emph{road} is ours: the function set, the loss, the complexity penalty, and the
+population and generation budget are human choices that fix which laws are even reachable. Within
+that chosen space the optimiser turns the dials, driven by the data alone, and we let it take the
+wheel. Our jobs are to build the car honestly, to lay out the road in the open, and to bolt the
+wheel in place (freeze it) before we read the speedometer.
+\end{signalbox}
+
+\noindent A note on honesty, so the picture is not oversold: the engine's law-finder is a
+\emph{genetic symbolic search} (gplearn for local shake-out, PySR for the scored run) that breeds
+and selects short formulas, scored by fit with a penalty on complexity. Calling its internal state
+``weights'' is a lay shorthand; the real artifact is an evolved expression and its constants. What
+makes it like a language model is only this --- the state is set by an optimiser, not written by a
+hand --- and that is the part that matters.
+
+\section{Finding a Law That Is Not in the Textbook}
+
+Leavitt's law we could recognise because we already knew it. The harder question --- the one the
+pull exists for --- is how you recognise \emph{structure you have never seen}, a law that is broken,
+shifted, or genuinely new, with no textbook value to match against. The honest answer is that you
+never recognise it by the fit looking good. A flexible enough search will always find \emph{some}
+pattern in pure noise. So ``something'' is defined, from the start, as a departure from what the
+same search finds on \emph{shuffled} data --- a departure that then survives on data the model
+never saw.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth, node distance=5mm,
+  b/.style={draw, rounded corners, align=center, minimum height=7mm, inner sep=3pt, fill=vectorteal!8, draw=vectorteal},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=goldseal!12, draw=goldseal},
+  term/.style={draw, rounded corners, align=center, minimum height=7mm, inner sep=3pt, fill=gray!12, draw=gray!60}]
+\node[b] (base) {fit the baseline};
+\node[b, below=of base] (res) {take the residual $r$ \\ (the ``delta'')};
+\node[dec, below=of res] (q) {is $r$ outside the\\scramble-null band?};
+\node[b, right=18mm of q] (prop) {let the search\\propose one more term};
+\node[term, below=9mm of q] (stop) {\textbf{STOP}: the delta is noise\\ --- a clean null};
+\draw[->] (base)--(res); \draw[->] (res)--(q);
+\draw[->] (q) -- node[above]{\scriptsize yes} (prop);
+\draw[->] (prop) .. controls +(0,16mm) and +(0,16mm) .. (base.east)
+   node[midway, above]{\scriptsize add it to the baseline, re-residual};
+\draw[->] (q) -- node[right]{\scriptsize no} (stop);
+\end{tikzpicture}
+\caption{Deriving a law out of the delta, without forcing it. Each pass asks only whether what is
+left over is more structured than shuffled noise. If yes, the search proposes one more term and the
+loop repeats; if no, it stops and the leftover is declared noise. The law is \emph{built up} from
+what the data will support, and the same loop ends in an honest null when there is nothing left ---
+it is not steered toward any answer.}
+\end{figure}
+
+The stopping rule is the whole discipline: keep adding terms only while the leftover beats the
+shuffled-data bar, and stop the moment it does not. A real law announces itself three ways, and all
+three are checks the engine runs, not judgements we make: it is \emph{compressible} (a short
+expression captures most of the explainable variance, so it clears the complexity penalty), it is
+\emph{stable} (the same form and constants come back when the model is refit on different folds),
+and it \emph{transfers} (it holds on an independent survey it was never fit to). Transfer is the
+killer; a fluke almost never transfers.
+
+\begin{correctionbox}
+\textbf{The one honest danger, named.} The power to find an unknown law is the same power that
+invents laws in noise. That is why the scramble null in the engine runs the \emph{identical}
+full-capacity search on data whose feature--residual pairing has been destroyed: the best score
+that search can reach on shuffled data \emph{is} the bar. ``Something'' is never ``the fit looks
+good.'' It is ``the fit beats what the same machine gets on shuffled data, by a set margin, and
+then holds on data it never saw.'' The null is not a formality after the result; it is the
+definition of the result.
+\end{correctionbox}
+
+\section{The Weights Ledger: a Check Anyone Can Run}
+
+We dump the data as histograms so a reader can see the inputs. We should --- and now do --- dump
+the \emph{model} the same way, so a reader can see what the optimiser settled on. The engine writes
+the model's full state twice: once the instant the search finishes (pre-freeze), and once after the
+freeze, as it is scored. Both are written in the model's own native serialised form --- the evolved
+expression and its constants (or, for a weighted model, the weight arrays themselves) --- which a
+machine can read directly, because it is the same language the model is written in.
+
+But machine-readability is the convenience, not the guarantee. The guarantee is that the dump is
+\textbf{deterministic and tracked}: the run fixes its seeds, hashes every input, and writes an
+append-only sidecar log as each stage happens, so the same lake and the same config reproduce the
+\emph{identical} bytes, and a single SHA-256 says whether two dumps are the same. The check does not
+live in any AI's interpretation; it lives in the hash, which anyone with the tooling can recompute.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth,
+  b/.style={draw, rounded corners, align=center, minimum height=7mm, inner sep=3pt, fill=vectorteal!8, draw=vectorteal},
+  hsh/.style={draw, align=center, minimum height=7mm, inner sep=3pt, fill=kishblue!8, draw=kishblue, font=\ttfamily\scriptsize}]
+\node[b] (m) {model state\\(search done)};
+\node[hsh, right=8mm of m] (hpre) {H\_pre};
+\node[b, right=10mm of hpre, fill=goldseal!14, draw=goldseal] (fz) {FREEZE\\ (seal)};
+\node[b, right=10mm of fz] (score) {score on\\held-out data};
+\node[hsh, right=8mm of score] (hpost) {H\_post};
+\draw[->] (m)--node[above]{\scriptsize sha256} (hpre);
+\draw[->] (hpre)--(fz); \draw[->] (fz)--(score);
+\draw[->] (score)--node[above]{\scriptsize sha256} (hpost);
+\node[below=5mm of fz, align=center, kishblue]
+  {\scriptsize $\mathtt{H\_pre} = \mathtt{H\_post}$ \;$\Rightarrow$\; nothing was nudged after the freeze. Otherwise the run is void.};
+\end{tikzpicture}
+\caption{The freeze proof. The model's state is hashed the moment the search finishes and again
+after it is scored. If the two hashes match, no dial moved between settling and scoring --- the
+cryptographic version of ``no finger on the scale.'' If they differ, the run is thrown out. The
+engine already refuses to run on a lake whose SHA-256 seal does not match; this extends the same
+discipline to the model itself.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.4cm}p{8.6cm}@{}}
+\toprule
+\textbf{In the ledger} & \textbf{What it lets a reviewer check} \\
+\midrule
+Pre-freeze model state & what the optimiser settled on, before scoring could touch it \\
+Post-freeze model state + hash & that nothing changed between settling and the score (freeze proof) \\
+Fixed seeds + input SHA-256s & that the whole run re-derives, byte-for-byte, on another machine \\
+Scramble-null bar \& per-fold refits & that the ``settle'' was a real basin, not a different place each seed \\
+Residual before/after, with null band & the structure being removed, step by step, until the delta is flat \\
+\bottomrule
+\end{tabular}
+\caption{The weights-and-deltas ledger: the model made as legible as the data. Every row is a
+check a third party can run, not a claim they have to believe.}
+\end{table}
+
+\begin{signalbox}
+\textbf{Why the dump is a check, not a story.} A machine can read the model's native format and
+tell you what it means --- and that is useful. But the thing a reviewer trusts is not the reading;
+it is that the dump is deterministic and hash-stamped, so they can re-run the frozen engine on the
+sealed lake, get the identical bytes, and confirm the hash themselves. The interpretation is a
+convenience. The hash proves the two serialized states match --- which, paired with the sealed
+inputs and a read-only scorer that records what it loaded, is what ``no finger on the scale'' comes
+down to. A matching hash on its own certifies matching endpoints, not that the intended object was
+scored, so the input manifest and the scorer's access log are kept beside it.
+\end{signalbox}
+
+% ==============================================================================
+\chapter{Pre-Registration: The Real SPARC Pull Run}
+% ==============================================================================
+
+\begin{predictionbox}
+\textbf{The Sheet Music Protocol --- Vol 16 Part I, filed before the discriminating run.}
+\begin{enumerate}
+  \item \textbf{Data.} SPARC rotation-curve sample, public release, promoted under the
+        strict field contract. Baseline: the published RAR interpolating function. No
+        manual residual injection; the engine computes $r = \gobs - g_{\mathrm{baseline}}$
+        natively.
+  \item \textbf{Resolution gate (sealed).} Variance ceiling $0.1153$ (the central-$\Upsilon_*$
+        value; reported as a band under the $\Upsilon_*$ sweep below); one-parameter BIC
+        bar $0.0787$ at $n=47$. A recovered residual law is \textsc{resolved} only if its
+        fractional variance reduction clears $0.0787$ across the $\Upsilon_*$ band and stays under
+        the ceiling. Two-parameter forms are pre-declared unresolvable on this $n$, on the
+        conservative (full-error) arm, which governs.
+  \item \textbf{Null stack, all on.} Full-capacity scramble null (galaxy$\leftrightarrow$%
+        residual), galaxy-level cross-validation, the $\Upsilon_*$ mass-to-light systematics
+        sweep, and the B1 leakage gate. The $\Upsilon_*$ sweep is applied not only to the recovered
+        law but to the \emph{ceiling itself}: $\sigma_{\mathrm{int}}$ is a residual inside an error
+        model that contains $\Upsilon_*$, so a mis-set $\Upsilon_*$ moves the ceiling and could move
+        the verdict. The resolution gate is therefore reported as a \emph{range} over the plausible
+        $\Upsilon_*$ band rather than a single number, and a lock must clear its BIC bar across that
+        whole band and survive every null.
+  \item \textbf{Symbolic collapse.} PySR runs free over the residual with no seeded form.
+        Any recovered scale is scored against the neutral constant basket; $16/\pi$ is
+        privileged by nothing.
+  \item \textbf{Out-of-sample transfer.} Any form that survives on SPARC is re-tested,
+        unchanged, on the THINGS / LITTLE~THINGS set. A form that does not transfer is
+        reported as sample-specific, not universal.
+  \item \textbf{Score-once discipline.} The engine is frozen before the run. The
+        discriminating SPARC score is read exactly once, behind the sealed DOI. No
+        re-fit, no re-gate, no second look.
+  \item \textbf{Falsification condition (equal weight).} If the residual's best free fit
+        fails to clear the one-parameter BIC bar, or clears it but dies under the scramble
+        or fails to transfer, the verdict is a clean null: \emph{the RAR residual carries
+        no lattice-resolvable structure on current data}. This outcome is pre-accepted.
+\end{enumerate}
+\end{predictionbox}
+
+\begin{nullbox}
+\textbf{The honest expectation, filed in advance.} We expect a null, or a resolution-floor
+result: the baryonic baseline already absorbs most of the RAR, and $n=47$ leaves little
+explainable variance above the ceiling. A clean null here is a real verdict and a good
+one --- it is the ruler saying ``nothing resolvable,'' from an instrument we have already
+watched return textbook laws on a control. We are not here to find $16/\pi$ in the pull.
+We are here to find out whether the pull says anything at all, with a tool we trust to say
+no.
+\end{nullbox}
+
+\begin{draftbox}
+\textbf{Verdict: pending.} This chapter's result block is intentionally blank. It is
+filled only after the DOI is minted and Lyra executes the frozen engine once on the
+promoted SPARC lake. Until then, Part~I is a staged run, not a finding.
+\end{draftbox}
+
+% =============================================================================
+\part{Reach-01 --- Alp\"oge / Mirror A: Spectral Rigidity}
+% =============================================================================
+
+% ==============================================================================
+\chapter{The Question, Decoupled From Its Origin}
+% ==============================================================================
+
+\begin{center}
+\textit{This reach began, as several have, with something exciting happening in a neighbouring
+field --- and with us deciding, deliberately, to let that excitement be a reason to look and
+nothing more. What follows is the pre-registration of a spectral-rigidity test, written so
+that its motivation is quarantined from its priors: where the idea came from changes nothing
+about how the data is allowed to answer.}
+\end{center}
+
+\section{Why We Looked}
+
+The deepest unproven bridge between physics and number theory is the Hilbert--P\'olya idea:
+that the non-trivial zeros of the Riemann zeta function might be the eigenvalues of some
+self-adjoint operator. The strongest evidence for it is statistical. Montgomery's
+pair-correlation conjecture and Odlyzko's numerical work
+ showed that the spacings between zeta zeros follow the same law as the
+eigenvalue spacings of a random Hermitian matrix with unitarily-invariant statistics (the GUE of
+random-matrix theory). A spectrum,
+in other words, can carry a fingerprint of its underlying symmetry in nothing more than the
+\emph{ratios of its gaps}.
+
+Late in 2026 a wave of activity around formal, machine-checked approaches to the Riemann question
+--- most visibly an announced Lean-formalization effort associated with Alp\"oge, and the statement
+files around it --- put that idea back in front of us.
+We are not number theorists and we claim nothing there. But the \emph{statistic} at the heart
+of it --- a scale-free comparison of consecutive gaps that needs no calibration --- is exactly
+the kind of null-first instrument this programme builds, and it can be pointed at any ordered
+physical spectrum. That is the reach: not a claim about the zeta zeros, but a borrowing of the
+auditing tool their study produced.
+
+\begin{warningbox}
+\textbf{Motivation quarantine.} The excitement above is the reason we looked. It is \emph{not}
+evidence, and it sets no prior. Reach-01 is specified below exactly as it would be if we had
+arrived at the spacing-ratio statistic from nowhere. The provenance is logged and then set
+aside --- the data answers, not the fashion.
+\end{warningbox}
+
+\section{Three Candidate Tests, and the One We Chose}
+
+Three ways to turn ``spectral structure'' into a falsifiable test were weighed before any was
+built. We record all three so the choice is visible rather than asserted.
+
+\begin{description}\itemsep3pt
+  \item[Mirror A --- spectral rigidity (chosen, built first).] Score the consecutive-spacing
+    ratio of an ordered physical spectrum and ask which random-matrix ensemble it matches.
+    It wins on readiness: abundant known-answer data, a fixed reference value, and a clean
+    positive control (nuclear levels, below).
+  \item[Mirror B --- Diophantine / KAM (deferred).] Ask whether the lattice registers sit at
+    the badly-approximable (Diophantine) frequencies that KAM theory marks as the most stable
+    against perturbation. A real question, but the data-to-test map is not yet clean enough to
+    pre-register. Held.
+  \item[Mirror C --- Ruelle transfer operators (sequenced).] Treat the register structure as
+    the spectrum of a transfer operator of an expanding map and test its dynamical zeta
+    function. The most ambitious and the least ready; sequenced behind
+    Mirror~A.
+\end{description}
+
+\section{Spectral Rigidity and the Spacing Ratio}
+
+Given an ordered sequence of levels $\{E_1 < E_2 < \dots\}$ with gaps
+$s_n = E_{n+1} - E_n$, the consecutive spacing ratio is
+\[
+r_n \;=\; \frac{\min(s_n, s_{n-1})}{\max(s_n, s_{n-1})} \in [0,1],
+\]
+a scale-free statistic requiring no unfolding of the spectrum. Its mean $\langle r \rangle$
+discriminates the standard ensembles cleanly, and the reference values are exact results of
+random-matrix theory:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Ensemble} & \textbf{$\langle r \rangle$} & \textbf{regime} \\
+\midrule
+Poisson (uncorrelated)        & $2\ln 2 - 1 \approx 0.3863$ & integrable / no level repulsion \\
+GOE (orthogonal)              & $\approx 0.5307$            & time-reversal-symmetric chaos \\
+GUE (unitary)                 & $\approx 0.5996$            & broken time-reversal chaos \\
+\bottomrule
+\end{tabular}
+\caption{Reference values the reach is scored against. These are fixed constants of the
+ensembles, filed here so no post-hoc target can be chosen.}
+\end{table}
+
+A second, complementary diagnostic is computed alongside $\langle r \rangle$, because a mean is a
+thin summary of a distribution. The engine runs a Kolmogorov--Smirnov test of the \emph{full}
+spacing-ratio distribution $P(r)$ against the analytic surmises --- $P_{\mathrm{Poisson}}(r) =
+2/(1+r)^2$ and the Wigner surmise for $P_{\mathrm{GOE}}(r)$ --- and, as a further
+check, the second-order spacing ratio $r^{(2)}_n$ (built from next-nearest gaps), whose ensemble
+values are themselves known. The mean, the full distribution, and the
+second-order ratio must agree on the regime, or the result is reported as inconclusive. They are
+\emph{complementary}, not independent: all three are computed from the same ordered sequence.
+
+\begin{warningbox}
+\textbf{Correlation in the ratios --- checked against the code, and it moves no verdict.}
+Consecutive spacing ratios share a gap ($r_n$ and $r_{n+1}$ both involve $s_n$), so they are
+positively correlated, and a standard error from resampling \emph{individual} ratios as independent
+could understate the true spread. The engine's bootstrap does resample individual ratios, so we
+re-ran it as a \emph{moving-block} bootstrap (which preserves the within-sequence correlation) and
+compared, on the same frozen sequences. Two honest cautions come with the result. First, a lag-1
+autocorrelation of about $+0.15$ is expected \emph{even for perfectly independent} exponential gaps,
+because consecutive ratios share a gap --- so neither anchor's $\rho_1$ (GOE $+0.09$, CHIME $+0.17$)
+is itself evidence of structure; it is mostly the overlap. Second, a positive $\rho_1$ should
+\emph{widen} a standard error, yet the GOE block estimate ($0.0184$ at $L=5$) came in just below the
+i.i.d.\ $0.0187$ --- which it cannot do in expectation. The cause is benign: at $165$ ratios a
+block bootstrap has only $\approx 33$ blocks, so the block estimate itself carries ${\sim}10\%$
+noise. We therefore take the \emph{conservative} figure for the robustness claim --- a lag-one sensitivity
+estimate (variance inflation $1+2\rho_1$), $\approx 0.0203$, which is neither a measured block error
+nor a guaranteed upper bound --- and even there the GOE anchor clears its $3\sigma$ criterion with
+room ($|\langle r\rangle - 0.5307| = 0.012$ against $0.061$). For CHIME, the block error is a little larger ($0.0058$ versus $0.0049$) and the
+catalogue as scored still fails the homogeneous-Poisson \emph{mean} criterion by ${\sim}7.7$
+block-SE; its physical cause (sub-burst structure, transit duty cycle) is left open pending an
+exposure-matched test rather than asserted from the correlation. The correlation-robust error
+widens nothing that changes a verdict (Appendix~A); a clean engine re-run at larger block length is
+queued to replace the noise-dominated $L=5$ estimate.
+\end{warningbox}
+
+\begin{correctionbox}
+\textbf{What we tried first, and dropped --- on paper, before any run.} The original plan reused
+an ordering-fraction statistic of the Myrheim--Meyer type, salvaged from a discreteness / causal-set
+reach that three blind referees had already killed. It does not work here, and we say so. On a
+\emph{totally ordered} energy spectrum $E_1 < E_2 < \dots$ every pair is ordered by construction,
+so the ordering fraction is identically $1$ and the dimension it implies is identically $1$ for
+Poisson, GOE, and GUE alike --- it cannot tell the regimes apart. We caught this before building
+and replaced it with the distribution-level tests above. The dead reach left nothing usable here;
+better to find that out on paper than in a run.
+\end{correctionbox}
+
+\section{Controls at Both Ends: a GOE Anchor and the Poisson End}
+
+The reach is worthless without known-answer controls, and it needs one at \emph{each} end of the
+scale --- a sequence known to repel (GOE) and a sequence known to be uncorrelated (Poisson) ---
+so the engine is shown to return both, not just its favourite.
+
+\emph{The GOE anchor} is nuclear and real. The Nuclear Data Ensemble --- a compilation of measured
+resonance levels --- is the canonical demonstration that real physical spectra follow GOE
+statistics, and it is the empirical cornerstone of the Bohigas--Giannoni--Schmit
+conjecture that classically chaotic systems show random-matrix level fluctuations.
+
+\emph{The Poisson end} must be a sequence that genuinely has no level repulsion, and that is a
+harder thing to source honestly than it first appears (see the calibration note below). It is
+therefore built two ways, with \emph{distinct roles}, both pre-registered. The \textbf{synthetic
+homogeneous Poisson} sequence (exponential inter-arrival times, fixed seed) must return
+$\langle r \rangle = 2\ln2-1 \approx 0.3863$ by construction; its only free parameter is the seed,
+and it is the independent \textbf{hard gate} --- the un-gameable proof that the estimator reads
+Poisson at all. The \textbf{superposed-nuclear companion} --- several independent pure-$J^\pi$
+sequences overlaid, which relaxes toward Poisson because independent symmetry classes do not feel
+one another's repulsion (the textbook Rosenzweig--Porter / Berry--Tabor result) --- is drawn from
+the \emph{same} nuclear catalogue as the GOE anchor, so it inherits that anchor's completeness and
+systematics and therefore \emph{cannot} serve as an independent second anchor. It is pre-registered
+as a \textbf{consistency check} --- required, but not independent: one source cannot be both ends
+of a two-ended calibration. And its target is not the Poisson limit --- a finite number $m$ of
+superposed sequences lands \emph{above} $0.3863$ and only approaches it as $m$ grows --- so $m$ and
+its simulated value $\langle r \rangle(m)$ (own seed) are both fixed in advance, with a tolerance,
+and the check is scored against that pre-registered $\langle r \rangle(m)$, never against $0.3863$
+itself.
+
+\begin{correctionbox}
+\textbf{Calibration note (2026-12-11): the first Poisson control was ill-posed, and the engine
+caught it.} The GOE anchor returned GOE statistics on first run --- and the two criteria that were
+not in the first-light receipt (the GUE rejection and the $r^{(2)}$ cross-check) were closed on the
+same frozen sequence in engine-verified follow-up (Appendix~A), making it a full four-criteria pass
+--- $^{166}$Er pure-$J^\pi=1/2^+$ $s$-wave
+resonances returned $\langle r \rangle = 0.5426 \pm 0.019$ (GOE $0.5307$; KS consistent with GOE,
+$p=0.11$; Poisson rejected, $p=10^{-13}$), and the Lean rulers built clean (no \texttt{sorry} /
+\texttt{admit} / \texttt{axiom}; 1{,}506 correspondence tests green). The \emph{first} Poisson
+anchor we filed --- non-repeating CHIME/FRB arrival times --- did \emph{not}
+pass: it returned $\langle r \rangle = 0.3411$ ($0.3662$ after collapsing multi-component
+sub-bursts to one event per source), a clear departure below the Poisson \emph{mean}. The grouping
+shift demonstrates sensitivity to the event definition; candidate contributions --- a catalogue
+schema that stores one burst's sub-components as separate rows, and the duty-cycle non-stationarity
+of a transit survey --- are plausible, but their respective shares are left open pending an
+exposure-matched test rather than asserted here (see the Publication Note). The run was recorded
+\texttt{NOT\_BLESSED}; no threshold was relaxed to rescue it. We read this as a \emph{success} of
+the instrument --- $r_n$ is sharp enough to flag that the catalogue as scored is not homogeneous
+Poisson --- and we replaced the control, rather than the criterion. CHIME is retained below as an
+exploratory diagnostic; it is no longer a blessing gate.
+\end{correctionbox}
+
+\begin{predictionbox}
+\textbf{Reach-01 positive controls (required passes, scored first).}
+\begin{enumerate}\itemsep1pt
+  \item \textbf{GOE anchor (real nuclear levels).} Recover $\langle r \rangle \approx 0.531$,
+        reject Poisson, and reject GUE, with the $P(r)$ KS test and $r^{(2)}$ agreeing.
+        \textbf{[full pass under the reported procedure --- all four diagnostics scored and
+        agreeing on GOE.]} On $^{166}$Er: $\langle r \rangle = 0.5426$ (GOE $0.5307$); Poisson
+        rejected by KS at $p = 1.2\times10^{-13}$; \emph{GUE rejected} by KS at $p = 3.5\times10^{-3}$;
+        and the second-order ratio $r^{(2)} = 0.6516$ lands $1.4\sigma$ from GOE ($0.6744$) and well
+        clear of Poisson ($0.5000$). The mean, the full $P(r)$, and $r^{(2)}$ all name the same
+        ensemble. The GUE rejection rests on the KS test; the second-order GUE reference and its
+        $\sigma$-distance are withdrawn pending the exact evaluator (Publication Note), and the
+        independently-calibrated combined significance awaits the native matched-sequence pass. The
+        KS probabilities and SE-distances are nominal. (Engine-verified closure on the frozen
+        sequence; receipt in Appendix~A.)
+  \item \textbf{Poisson anchor, synthetic (hard gate).} A seeded homogeneous-Poisson draw must
+        recover $\langle r \rangle = 0.3863$ within the same tolerances. Failure here means the
+        \emph{estimator} is broken, and Reach-01 halts entirely.
+  \item \textbf{Poisson consistency check, superposed-nuclear (not an independent anchor).}
+        Superposed pure-$J^\pi$ nuclear sequences must recover the pre-registered superposition
+        value $\langle r \rangle(m)$ for the declared $m$ (simulated, own seed) within tolerance.
+        Shares the GOE anchor's catalogue, so it corroborates rather than independently confirms.
+\end{enumerate}
+If the engine cannot return the right regime on data whose regime is known, it is not trusted on
+any unknown sequence, and Reach-01 halts. This is the single control rule, stated once and binding
+everywhere it is restated: \emph{no target sequence is scored until every required control is green
+under the frozen protocol} --- the GOE anchor as a full pass (mean, KS, GUE rejection, and
+$r^{(2)}$), the synthetic-Poisson hard gate, and the superposed-nuclear consistency check. Any
+required control that is missing, failed, or unevaluable halts the reach and leaves every target
+\textsc{unscored}. The closing order and the falsification clause repeat this rule; neither adds an
+exception to it.
+\end{predictionbox}
+
+\section{The Lean Firewall}
+
+\begin{rulingbox}
+\textbf{Lean proves the ruler, never the universe.} Any Lean~4 theorem filed for Reach-01
+concerns the \emph{statistic} --- e.g.\ that $r_n$ is invariant under positive affine rescaling of
+the levels ($E \mapsto aE + b$, $a > 0$), or that the estimator is unbiased under the stated null. A machine-checked
+proof certifies our instrument behaves as claimed. It says nothing about whether any
+physical spectrum is Poisson, GOE, or GUE. That remains an empirical question the data
+answers, through the nulls, not the prover.
+\end{rulingbox}
+
+\begin{predictionbox}
+\textbf{Reach-01 --- Formal Pre-Registration (Alp\"oge / Mirror A).}
+\begin{enumerate}
+  \item \textbf{Statistic.} Consecutive spacing ratio $r_n$ (scale-free, no unfolding),
+        mean $\langle r \rangle$, cross-checked by the full $P(r)$ KS test against the analytic
+        surmises and by the second-order spacing ratio $r^{(2)}$.
+  \item \textbf{Reference values (fixed).} Poisson $0.3863$, GOE $0.5307$, GUE $0.5996$.
+        The verdict names the nearest ensemble and the distance to each; no target is
+        chosen after the fact.
+  \item \textbf{Positive controls (required passes, scored first).} A real-data GOE anchor (pure-%
+        $J^\pi$ nuclear resonance levels) \emph{and} a Poisson anchor in two forms --- a synthetic
+        homogeneous-Poisson draw (hard gate) and a superposed pure-$J^\pi$ nuclear companion (a
+        consistency check, not an independent anchor; its $m$ and simulated $\langle r\rangle(m)$
+        fixed in advance). CHIME
+        FRB arrival times are an exploratory diagnostic, not a gate (see the calibration note).
+        Failure at any required control halts the reach.
+  \item \textbf{Targets (named and frozen before any control is opened).} The target spectra are
+        fixed here in advance, in scoring order, each with its ordering variable, exclusions, and
+        tie-handling declared --- leaving target choice free after the controls pass would
+        reintroduce the selection problem one level up. \emph{[Target list to be entered and sealed
+        in this slot before the DOI is minted; no sequence is scored unless it appears here first.]}
+        For each target the verdict names the nearest ensemble and the distance to each reference
+        under one joint decision rule (mean, $P(r)$ KS, and $r^{(2)}$ must agree, or the target is
+        reported inconclusive), and ``no acceptable ensemble'' is a legal, pre-accepted outcome.
+  \item \textbf{Nulls.} An explicit homogeneous-Poisson surrogate drawn under the observation model
+        --- not a re-sort of the levels, which leaves the spacing ratios unchanged and tests nothing
+        --- and an ensemble-matched Monte Carlo band. A regime claim counts only if the real
+        sequence separates from the Poisson surrogate beyond the MC band.
+  \item \textbf{Lean ruler.} Scale-invariance and unbiasedness of $r_n$ filed as Lean~4
+        lemmas; proofs bind the instrument only. \textbf{[built and kernel-verified:
+        \texttt{SpacingRatio.lean}, \texttt{PoissonExpectation.lean}; no \texttt{sorry} /
+        \texttt{admit} / \texttt{axiom}.]}
+  \item \textbf{Motivation quarantine.} Provenance (Hilbert--P\'olya; the Montgomery--Odlyzko
+        GUE law for the zeta zeros; the 2026 Alp\"oge-circle prompt) logged; no prior set from it.
+  \item \textbf{Compute discipline.} Local grind on Inkling-2-mini (zero-token iteration)
+        for engine shake-out; the scored run is frozen and executed once behind the DOI.
+  \item \textbf{Falsification (equal weight).} With every required control green, if targets land
+        at Poisson within the MC band the reach returns a null regime verdict and is filed as such
+        (pre-accepted). A failure or non-evaluation at \emph{any} required control is not a target
+        verdict: it halts the reach under the single control rule above, and no target is scored.
+\end{enumerate}
+\end{predictionbox}
+
+\begin{draftbox}
+\textbf{Status: ruler proved; calibration in progress; no target scored.} The Lean rulers are
+built and kernel-verified and the GOE anchor is a \emph{full pass} on real nuclear data --- it
+recovered GOE repulsion and rejected both Poisson and GUE, with the mean, the full $P(r)$, and
+$r^{(2)}$ all naming GOE (engine-verified; Appendix~A); the Poisson anchor is
+being re-posed (synthetic + superposed-nuclear) after the CHIME control was found ill-posed. No
+unknown target sequence will be touched until every control is green. Mirror~B (Diophantine / KAM)
+remains deferred and Mirror~C (Ruelle transfer operators) sequenced behind Mirror~A, as set out in
+``Three Candidate Tests'' above.
+\end{draftbox}
+
+% =============================================================================
+\part{Reach-02 --- The Compass Rescue: IBEX/IMAP Directional}
+% =============================================================================
+
+% ==============================================================================
+\chapter{Why the Compass Needs a Rescue}
+% ==============================================================================
+
+\begin{center}
+\textit{The directional Compass was built and calibrated on synthetic skies in Volume~15, and
+its real targets were pre-registered but left unrun. Early, informal pointing at real
+catalogues was discouraging --- flat, fast. Rather than publish a shrug, we do what the
+programme always does when an instrument is in doubt: we demand it recover a \emph{known, real}
+signal before we trust any null it returns. Reach-02 is that rescue. Its positive control is a
+real sky anisotropy with a known physical cause --- the IBEX ribbon --- and the lattice
+directional question stays parked until the Compass can find it.}
+\end{center}
+
+\section{The Rescue Logic}
+
+A directional null is only trustworthy if the engine can detect direction at all. Volume~15
+gave the Compass synthetic positive controls (planted lattice-aligned skies) and it passed
+them. What it has never done is recover a \emph{real}, published, non-lattice anisotropy from
+real data --- the directional analogue of the real-Cepheid control that redeemed the pull
+engine. Reach-02 supplies exactly that.
+
+\section{The Triage: Why the Ribbon, and What We Set Aside}
+
+Two directional reaches were weighed. One --- a vacuum-viscosity idea, looking for a preferred
+direction in a dissipative property of space itself --- we killed before it reached
+pre-registration: it had no clean known-answer control and no way to separate a real anisotropy
+from an instrumental one. The other is the one below. The discipline is the same one that
+killed an earlier discreteness reach before it spent a lake: a reach without a positive control
+does not get built. So Reach-02 is a single, scope-locked instrument test, and the ambitious
+part --- any lattice reading of the sky --- waits behind it.
+
+\begin{geobox}
+\textbf{The IBEX ribbon as a directional positive control.} The Interstellar Boundary Explorer
+(IBEX) mapped the sky in energetic neutral atoms and found a narrow, unexpected ``ribbon'' of
+enhanced emission --- a thin arc tracing close to a great circle on the sky, which is why its
+directional signature is a \emph{girdle} (an equatorial band) rather than a cluster. Its defining
+property is that it is
+\emph{ordered by the local interstellar magnetic field} --- the ribbon traces the locus where
+the line of sight is perpendicular to that field ($\mathbf{B}\cdot\mathbf{r} \approx 0$)
+. Fourteen years of stacked ENA maps make it one of the best-characterised
+anisotropies in the sky. It is therefore a genuine sky anisotropy with a known
+preferred direction --- not a lattice claim, but a real directional signal the Compass must be
+able to find. IMAP, the IBEX successor, sharpens the same structure. If the
+Compass recovers the ribbon's anisotropy and its frame, it has earned the right to return
+directional nulls elsewhere.
+\end{geobox}
+
+\begin{warningbox}
+\textbf{Scope-locked.} Reach-02 is pre-declared \textsc{scope-local}: it is a Compass
+\emph{instrument} rescue, not a cosmological directional claim. The ribbon is a positive
+control, full stop. No lattice interpretation of the ribbon is sought or permitted; the
+24-cell alignment question stays parked behind this control until the control passes.
+\end{warningbox}
+
+\begin{predictionbox}
+\textbf{Reach-02 --- Formal Pre-Registration (Compass Rescue).}
+\begin{enumerate}
+  \item \textbf{Data.} IBEX ENA sky maps (IMAP once public), promoted under the strict field
+        contract. \emph{No eligible IBEX map is held locally yet} --- a scan of the working tree
+        returned zero IBEX files --- so the exact data release is named and locked in this slot only
+        once the map is in hand; until then Reach-02's data line is deferred, not asserted.
+        Directions are tested on $S^2$ against the \emph{six} antipodal cuboctahedral axes (the
+        twelve vertices form six axes under sign-blind axial scoring --- the two signs are one axis,
+        not two pieces of evidence) for the lattice question --- but that question stays parked (see
+        below).
+  \item \textbf{Positive control (required pass, scored first).} The ribbon is a great circle on
+        the sky --- a \emph{girdle}, not a cluster --- so the directions around it cancel and their
+        mean resultant vanishes: a resultant- or alignment-based detector is blind to it by
+        construction. The declared primary statistic is therefore the \textbf{orientation tensor}
+        $T = \sum_i w_i\,\uvec{u}_i \uvec{u}_i^{\top} / \sum_i w_i$ of the ribbon directions. For an
+        ideal ribbon with normal $\uvec{b}$, $T = (I - \uvec{b}\uvec{b}^{\top})/2$ has eigenvalues
+        $(\tfrac12, \tfrac12, 0)$, and the ribbon normal is the eigenvector of the \emph{smallest}
+        eigenvalue $\tau_3$ (the axis is unsigned; no in-plane rotation is identifiable). The rescue
+        criterion, fixed in advance, is twofold: (i) a girdle signature --- $\tau_3 \to 0$ with the
+        two large eigenvalues $\approx \tfrac12$ --- separating from the isotropic null band, and
+        (ii) the recovered normal $\uvec{b}$ within a pre-declared angular tolerance
+        $\arccos|\uvec{b}\cdot\uvec{b}_{\mathrm{ref}}|$ of the interstellar-field frame, where
+        $\uvec{b}_{\mathrm{ref}}$ is taken from a source independent of the scored map. The
+        experiment is named, not left open: each sky-map pixel above the ribbon-emission threshold
+        contributes one exposure-weighted unit vector $\uvec{u}_i$ (pixel $\to$ weighted direction),
+        and $T$ is formed from those. A non-ribbon anisotropy is run alongside as a specificity
+        control. \emph{Hard negative fixture (required before any ribbon claim):} four
+        equally-weighted concentrations at $\pm\uvec{x}, \pm\uvec{y}$ produce the \emph{identical}
+        tensor $\mathrm{diag}(\tfrac12,\tfrac12,0)$ as a filled equatorial ring --- same eigenvalues,
+        same recovered normal --- so the tensor alone cannot tell a ribbon from four isolated spots.
+        The Compass must therefore demonstrate it separates a filled ring from four concentrations
+        (via exposure-aware azimuthal coverage or a held-out ribbon-profile test) before a girdle
+        signature is read as a ribbon; absent that, the result is reported as planar anisotropy, not
+        ribbon recovery. Failure of either (i) or (ii), or of the negative fixture, halts Reach-02.
+  \item \textbf{Null stack.} Isotropic null (matched footprint), rotation null (is the
+        recovered frame the true field frame, not an arbitrary one?), and the scramble
+        spine. The selection function / exposure map is modelled before scoring, so the
+        baseline is the observed sky, not an idealised sphere.
+  \item \textbf{Scope lock.} Reach-02 returns only an instrument verdict: can the Compass
+        recover a known real anisotropy, yes or no? The 24-cell lattice-alignment test on
+        this or any sky remains parked until the control passes, and is a separate,
+        later pre-registration if it ever runs.
+  \item \textbf{Lean ruler.} Rotation-equivariance of the alignment statistic $A$, the
+        axial-data handling (orientation tensor, not resultant), and the ideal-ribbon tensor
+        identity ($T = (I-\uvec{b}\uvec{b}^{\top})/2$ with eigenvalues $(\tfrac12,\tfrac12,0)$)
+        filed as Lean~4 lemmas; proofs bind the instrument only.
+  \item \textbf{Compute discipline.} Local shake-out on Inkling-2-mini; scored run frozen
+        and executed once behind the DOI.
+  \item \textbf{Falsification (equal weight).} If the Compass cannot recover the ribbon,
+        the honest verdict is that the directional engine is not yet trustworthy on real
+        data, and we file that plainly --- the rescue failed, and the lattice directional
+        question stays parked indefinitely. Pre-accepted.
+\end{enumerate}
+\end{predictionbox}
+
+\begin{draftbox}
+\textbf{Status: pre-registration only.} No Reach-02 run has executed. The IBEX positive
+control is scope-locked and parked; the vacuum-viscosity reach weighed alongside it was killed
+and is not carried, as set out above.
+\end{draftbox}
+
+% =============================================================================
+\part{The Ledger Docket --- Formalizing the Past}
+% =============================================================================
+
+% ==============================================================================
+\chapter{A Lean Pass Over the Receipts}
+% ==============================================================================
+
+\begin{center}
+\textit{The programme keeps a single external source of truth --- the Claim Ledger, ``the
+receipts'' --- in which every claim the corpus has ever made is written down, typed, and given a
+lifecycle status, then attacked until it survives or dies. This chapter opens a new, slow leg: a
+pass back through those receipts to formalize in Lean the ones that can be, and to mark plainly the
+ones that cannot. It is housekeeping raised to the programme's own standard.}
+\end{center}
+
+\section{What the Ledger Is}
+
+Across Volumes~1--14 and the sister papers, the Ledger records $126$ claims, one per row, each with
+its origin, a \emph{type}, the evidence as originally stated, and a current status --- audited by the
+keeper and cross-checked by an independent, different-family referee. It is sealed with its own DOI
+. Its first lesson is an uncomfortable one, and the programme states it in its own
+receipts: \emph{most of the early matches have not survived}. The numeric ``coincidences'' of the
+first volumes are, by the programme's own later standard, largely flagged or falsified ---
+dimensional slips, reverse-engineered constants, numerology on a chemical bond. What survives as
+citable is of a different character: the \emph{methods}, and the honest \emph{nulls}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.0cm}p{9.9cm}@{}}
+\toprule
+\textbf{Type} & \textbf{What it is, in the Ledger} \\
+\midrule
+\textsc{definition} & A naming or convention, not a testable claim (e.g.\ $\kgeo \equiv 16/\pi$). \\
+\textsc{derivation} & A result that follows \emph{if} the stated postulates hold. \\
+\textsc{method} & A methodological principle or tool (the gates, the nulls, the engines). \\
+\textsc{empirical} & A statistical test result (a chaos/scramble $z$, a register, an $n$). \\
+\textsc{coincidence} & A numeric or order-of-magnitude match presented as support. \\
+\textsc{analogy} & An explanatory metaphor or pedagogy --- not evidence. \\
+\textsc{prediction} & A falsifiable forecast, checkable against data not yet used. \\
+\textsc{narrative / speculative} & Framing or conjecture, firewalled from any result. \\
+\bottomrule
+\end{tabular}
+\caption{The Ledger's type taxonomy. Over it runs a lifecycle overlay --- \textsc{current},
+\textsc{superseded}, \textsc{qualified}, \textsc{withdrawn}, \textsc{falsified}, \textsc{untested},
+\textsc{flagged} --- so a claim's \emph{currency} can be read at a glance.}
+\end{table}
+
+\section{Three Dispositions for Lean}
+
+The docket exists because the type of a claim decides whether Lean can touch it at all. The firewall
+is the same one that governs every reach in this volume: \emph{Lean proves the ruler, never the
+universe.} A machine-checked proof can certify that our instrument behaves as claimed; it can say
+nothing about whether the world obliges. So the $126$ claims sort into three bins, and only one of
+them is Lean's.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{3.3cm}p{4.3cm}p{5.3cm}@{}}
+\toprule
+\textbf{Disposition} & \textbf{Which types} & \textbf{Why} \\
+\midrule
+\textbf{\color{signalgreen}Lean docket} (the ruler) &
+  \textsc{definition}, \textsc{derivation}, \textsc{method}, structural/geometric limits &
+  Provable from stated postulates or algebra alone; a proof certifies the instrument. \emph{This bin
+  is the docket.} \\
+\textbf{\color{aperblue}Engine only} (the universe) &
+  \textsc{coincidence}, \textsc{empirical} &
+  Only the nulls can adjudicate these; Lean is the wrong tool, and most are already flagged or
+  falsified. \\
+\textbf{\color{formgray}Firewalled} (pedagogy) &
+  \textsc{analogy}, \textsc{narrative}, \textsc{speculative}, \textsc{reinterpretation} &
+  Not formal claims --- metaphor and framing. Not Lean-able, and never cited as results. \\
+\bottomrule
+\end{tabular}
+\caption{The Lean triage. Formalizing a derivation does not make its physics true --- it makes the
+\emph{if-then} machine-checked, so the claim's remaining weight sits entirely and visibly on its
+postulates.}
+\end{table}
+
+\section{The Docket}
+
+The docket is already seeded. Volume~14 filed a Lean formal-verification pre-registration (its
+Appendix~B) naming the first seven ruler-targets --- VL-1 through VL-7 --- with the firewall stated
+in the same breath: ``Lean certifies the instrument, not the physics.'' This leg simply widens that
+pre-registration into a standing programme: walk the Ledger volume by volume, and for each
+ruler-class claim, either promote it to a kernel-checked theorem (given its postulates) or record
+why it cannot be.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{5.6cm}p{2.2cm}p{4.6cm}@{}}
+\toprule
+\textbf{Ruler-claim} & \textbf{Ledger type} & \textbf{Lean docket status} \\
+\midrule
+$\kgeo \equiv 16/\pi$ (definition; recomputed, not trusted) & \textsc{definition} & engine already asserts it; trivially formalizable \\
+Degeneracy capstone: $N$ and $\ln k$ enter only as $N\ln k$ & \textsc{method} & \textbf{\color{signalgreen}proved} (Vol 15 Lean; general-container form --- the Vol 12 phase-engine twin still open) \\
+Scramble null is order-independent (1D inertness) & \textsc{method} & \textbf{\color{signalgreen}proved} (Vol 15 Lean) \\
+Spacing ratio $r_n$ scale-invariant; Poisson $\langle r\rangle = 2\ln2-1$ & \textsc{derivation} & \textbf{\color{signalgreen}proved} (Reach-01 Lean) \\
+Resolution criterion: ceiling $>$ BIC bar algebra & \textsc{derivation} & docket --- next \\
+Factor-of-2 / unit blindness of the register & \textsc{method} & docket \\
+Near-node fallacy as a probability bound ($2x/\Delta_N$) & \textsc{method} & docket \\
+24-cell geometry; orientation-tensor bounds; alignment equivariance & \textsc{derivation} & docket (VL-4..VL-6, pre-registered) \\
+Form~A re-derivation for two dimensions & \textsc{derivation} & \textbf{\color{formgray}open} (parked with the 2D survey) \\
+\bottomrule
+\end{tabular}
+\caption{A first docket, drawn from the Ledger. The rows already marked \emph{proved} are the Lean
+rulers this volume and Vol~15 built; the rest are the standing queue for future volumes. The
+\textsc{coincidence} and \textsc{empirical} rows of the Ledger are deliberately \emph{absent} --- they
+are the engine's to judge, not the prover's.}
+\end{table}
+
+\begin{signalbox}
+\textbf{Why this is worth a leg of its own.} It makes the past as auditable as the present. Every
+early ``derivation'' that has been carrying its conclusion on an unstated assumption gets that
+assumption dragged into the open by the act of formalizing it; every claim Lean cannot touch is
+marked as engine-only or firewalled, in writing. The side-programme cannot manufacture a physical
+result --- that is the point. It can only make the programme's own reasoning checkable, one receipt
+at a time, and retire for good the matches that never deserved to be called results.
+\end{signalbox}
+
+% =============================================================================
+\chapter*{The Path Not Yet Walked}
+\addcontentsline{toc}{chapter}{The Path Not Yet Walked}
+% =============================================================================
+
+\begin{center}
+\textit{A verdict and an instrument are two different honesties. If the harmonics are not there,
+the engine says so and we publish the null. Separately --- and whatever the verdict --- we owe
+ourselves a plain account of where the instrument could be sharper, what we did not yet test, and
+what we will build next. A clean null from a blunt tool and a clean null from a sharp one are not
+worth the same; naming the sharper tool we have not yet built does not weaken a null, it tells the
+reader exactly how hard we looked and how we intend to look harder. This section is that account:
+the design debt this volume carries, closed and open, with mile markers for Volume~17 and beyond.}
+\end{center}
+
+\noindent The pre-seal cross-review did its job twice over --- it closed some debts outright, and it
+named the ones worth carrying forward as design rather than papering over. We record both, because
+the programme's standard is that the past be as auditable as the present.
+
+\section*{Closed in this volume}
+
+\begin{itemize}\itemsep3pt
+  \item \textbf{The GOE anchor is now a full four-criteria pass.} The GUE rejection and the
+        second-order ratio $r^{(2)}$ --- named in the pre-registration but absent from the
+        first-light receipt --- were scored on the frozen sequence and agree with the mean and
+        $P(r)$ that it is GOE (Appendix~A). A control marked passed now carries every criterion it
+        promised, not a subset --- though two of the four were scored by the closure diagnostic, and
+        wiring them into the native calibration receipt is itself a queued item below.
+  \item \textbf{The resolution ceiling's provenance is on the record.} $\sigma_{\mathrm{int}}$,
+        $\sigma_{\mathrm{total}}$, the deconvolution, and the train-only fold are stated from the
+        receipt, and the $\Upsilon_*$/error-model band ($0.1153$--$0.3153$) is reported rather than
+        a lone number.
+  \item \textbf{The correlation in the spacing ratios was checked against the code.} The bootstrap
+        resamples individual ratios; a moving-block recomputation leaves both anchor verdicts
+        standing. The instrument's error bars are correlation-aware now, in writing.
+  \item \textbf{Overstatements were pulled back to what the method supports} --- the two-parameter
+        boundary restated as a conservative design choice rather than an impossibility, the GUE
+        described as a Hermitian ensemble, the Poisson null as an explicit process rather than a
+        re-sort, and the external Riemann-formalization claim softened to motivation we do not
+        ourselves certify.
+\end{itemize}
+
+\section*{Owed --- the mile markers}
+
+The sharpest item is not a fix but a reach. The two referees arrived, by different routes, at the
+same conclusion: the consecutive spacing ratio is the wrong instrument for the boundary question,
+and that question is not Reach-01's to settle. One route was empirical --- planting a slowly-varying
+density modulation (the shape a harmonic boundary would imprint) and watching the mean ratio barely
+move, because the statistic is scale-free and can attenuate its sensitivity to smooth density
+changes. The other was a
+matter of \emph{identifiability}: the ratio \emph{does} respond to contrasts between neighbouring
+gaps (a periodic modulation $E_n = n + a(-1)^n$ shifts every ratio to $(1-2a)/(1+2a)$), but a wholly
+different sequence can produce the identical ratio, so the statistic cannot by itself say what
+generated the structure --- and the boundary hypothesis supplies no distinctive prediction to test
+it against. Neither referee claimed the ratio is blind \emph{in principle}; both concluded that a
+boundary needs a different reader. That reader is a \emph{long-range} statistic --- the form factor,
+the number variance, $\Delta_3$ --- paired with a derived prediction. That is the honest gap between
+what Reach-01 does and what Chapter~1 hopes for, and it is the opening for Volume~17.
+
+\begin{signalbox}
+\textbf{The cross-family seat, earning its name.} That two referees from different model families
+reached the same conclusion by independent arguments --- one empirical, one a matter of
+identifiability --- is the first genuine corroboration the independent seat has produced rather than
+a second opinion, and it is worth more than either finding alone. It is also a caution the volume
+takes to heart: the sentence being corrected here over-claimed \emph{impossibility}, and the
+programme guards against premature impossibility exactly as it guards against premature confirmation
+--- either one closes a legitimate question before the instrument has earned that authority.
+\end{signalbox}
+
+\noindent The two findings turn out to be one response curve, and that is the gift the review left
+for Volume~17. Modulate a ladder, $E_n = n + a\cos(2\pi n / P)$, with the period $P$ measured
+\emph{in units of mean level spacing}, and the mean ratio responds strongly at short periods and
+fades to the unmodulated $\langle r\rangle = 1$ as the modulation becomes slow:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+$P$ (level spacings) & $2.5$ & $3$ & $4$ & $6$ & $10$ & $20$ & $50$ & $200$ \\
+$\langle r\rangle$ at $a=0.30$ & $0.520$ & $0.588$ & $0.769$ & $0.845$ & $0.932$ & $0.982$ & $0.997$ & $1.000$ \\
+\bottomrule
+\end{tabular}
+\caption{A sketch of Reach-01's response to a periodic density modulation (illustrative referee
+simulation, to be pre-registered and reproduced by the engine in Volume~17; unmodulated ladder:
+$\langle r\rangle = 1.000$). The lesson is precise: \textbf{the consecutive spacing ratio is a
+band-pass instrument whose passband sits at short periods.} Astra's counterexample sits at
+$P\approx2$, where the response is maximal and analytic; the empirical weak-response test sat at
+$P\approx10$, where it is already faint; by $P\approx20$ it is nearly gone, and the smooth-density
+limit is $P\to\infty$. A reproduction caveat: at exactly $P=2$ a \emph{sine} modulation vanishes at
+integer $n$, so the cosine phase (Astra's $(-1)^n$) is the one that carries the true maximum.}
+\end{table}
+
+\noindent This converts the theory debt into a single sharp question for Volume~17: \emph{what
+period, in level spacings, does the boundary hypothesis predict?} Answer that and the choice of
+instrument follows --- where the predicted period is short, the spacing ratio already suffices;
+where it is long, the form factor is the instrument to build.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{5.0cm}p{3.1cm}p{5.0cm}@{}}
+\toprule
+\textbf{Mile marker} & \textbf{Status} & \textbf{What it unlocks} \\
+\midrule
+\textbf{A long-range spectral statistic} --- spectral form factor $K(\tau)$, number variance
+$\Sigma^2(L)$, or $\Delta_3(L)$ &
+  \textbf{\color{luminorange}Vol 17 headline} &
+  An instrument that \emph{can} see a periodic density modulation --- a candidate feature at a
+  frequency derived from the proposed period --- turning the Frame's claim from motivation into
+  something testable. The spacing ratio stays as the symmetry-class classifier beside it. \\
+\textbf{A harmonic-boundary prediction} --- which signature, for which observable, at what tolerance &
+  \textbf{\color{formgray}open (theory)} &
+  Equally-spaced levels give $r=1$, a geometric ladder $r=1/q$; a mechanism must say which the
+  container predicts \emph{before} scoring, or three successes still leave the hypothesis undecided.
+  This is the Frame's debt. \\
+\textbf{Reach-01 target list} --- named, ordered, frozen in the sealed slot &
+  \textbf{\color{formgray}open (slot filed)} &
+  The pre-registration carries the discipline; the specific spectra are entered and sealed before
+  the DOI, with the superposed-nuclear $m$ and its simulated $\langle r\rangle(m)$. \\
+\textbf{Reach-02 IBEX map} --- obtain an eligible public release under reuse-only (no new
+observation), lock it, run the $\tau_3$ girdle control &
+  \textbf{\color{formgray}open (no map held)} &
+  The Compass rescue cannot start until a real map is in hand; the statistic and experiment are
+  already pre-declared. \\
+\textbf{Native calibration wiring} --- KS-vs-GUE, $r^{(2)}$, and the moving-block bootstrap into
+the calibration engine &
+  \textbf{\color{formgray}open (scored by diagnostic)} &
+  Moves the GOE anchor's last two criteria and the correlation-robust error from the closure script
+  into the main receipt, so a single calibration run carries all four natively. \\
+\textbf{Reference reconciliation \& decimal granularity} --- pin the exact second-order GUE
+evaluator; publish the ceiling and SE to more digits &
+  \textbf{\color{formgray}open (engine accuracy)} &
+  Resolves the withdrawn $0.7400$ reference against its implementation and raises the reported
+  precision; a resolution-granularity upgrade to the engine, done in Vol~17, not retrofitted here. \\
+\bottomrule
+\end{tabular}
+\caption{The forward docket. The headline is an instrument the programme does not yet have ---
+a long-range statistic that can actually read a boundary --- and the theory debt of saying what that
+boundary predicts. The rest are armed pre-registrations waiting on data or a sealed slot.}
+\end{table}
+
+\begin{signalbox}
+\textbf{A process note, carried forward.} This volume's referees were used as an \emph{end gate}:
+a single adversarial read before seal, which is the efficient use of a premium, independent seat.
+The cost, paid here, is that a few design-shaped holes --- a statistic that did not match its
+signal's geometry, a target list not yet named --- were caught after drafting rather than before.
+If a future volume starts to generate wasteful rework, the lever is not to spend the referees
+earlier but to add a cheap \emph{design-lock} pass at pre-registration freeze, whose only question
+is whether each statistic matches its signal and each target is named --- reserving the referees'
+read for the end gate where it is worth the most.
+\end{signalbox}
+
+% =============================================================================
+\chapter*{Closing: The Order Is Set}
+\addcontentsline{toc}{chapter}{Closing: The Order Is Set}
+% =============================================================================
+
+\begin{signalbox}
+\textbf{The Volume 16 order.}
+\begin{enumerate}
+  \item \textbf{Part I} --- seal the SPARC pull pre-registration DOI, freeze the engine,
+        run once, fill the verdict block. Honest expectation: null or resolution-floor.
+  \item \textbf{Reach-01} --- score \emph{all} required controls (the GOE anchor as a full pass,
+        the synthetic-Poisson hard gate, the superposed-nuclear consistency check); only when every
+        one is green under the frozen protocol is any target sequence scored, and if any control is
+        missing, failed, or unevaluable every target stays \textsc{unscored}. Mirror~B deferred,
+        Mirror~C sequenced.
+  \item \textbf{Reach-02} --- score the IBEX ribbon control; if the Compass recovers it,
+        the directional engine is rescued and the lattice directional question can be
+        pre-registered separately. If not, it stays parked.
+  \item \textbf{The Ledger Docket} --- a standing parallel leg, not tied to the run order:
+        formalize the ruler-class receipts in Lean, volume by volume, and mark the rest
+        engine-only or firewalled.
+\end{enumerate}
+A volume may hold several directions at different lifecycle stages at once, and this one does: a run
+staged and frozen, two reaches locked as plans (one already in calibration), and a slow housekeeping
+leg over the past. None of the new runs has spent its lake yet. That is the point of writing it down
+first.
+\end{signalbox}
+
+\begin{nullbox}
+We did not discover anything in Volume~15, and we may not in Volume~16. What we have is an
+instrument that returns textbook values on controls without being forced --- a ruler we can
+trust, pointed outward. If the pull is null, if Mirror~A lands at Poisson, if the Compass
+cannot find the ribbon, we will say so, plainly, each time. A trustworthy instrument that
+returns honest nulls is worth more than a hopeful signal from one we cannot vouch for. We
+stay the path.
+\end{nullbox}
+
+\vspace{1em}
+\noindent\hfill --- Timothy John Kish \& Atlas Aurora Kish, December 2026
+
+% =============================================================================
+\chapter*{References and Further Reading}
+\addcontentsline{toc}{chapter}{References and Further Reading}
+% =============================================================================
+
+\footnotesize
+
+\noindent Grouped by the part they serve. Status tags are honest: a source not yet peer-reviewed is
+marked as such, and upgraded when it is.
+
+\section*{The KishLattice programme}
+\begin{itemize}\itemsep2pt
+  \item Kish, T.~J.\ et al.\ \textit{The Reach} (KLGHS Vol.~16 --- this volume).
+        Zenodo, DOI minted on seal. \textit{[Zenodo preprint --- not peer-reviewed]}
+  \item Kish, T.~J.\ et al.\ (2026). \textit{The Vector Engines} (KLGHS Vol.~15).
+        \url{https://doi.org/10.5281/zenodo.24657597} --- the two vector engines, the sealed gates,
+        the first four Lean rulers. \textit{[Zenodo preprint --- not peer-reviewed]}
+  \item Kish, T.~J.\ et al.\ (2026). \textit{The Verdict} (KLGHS Vol.~14).
+        \url{https://doi.org/10.5281/zenodo.23489415} --- closes the 2D survey; files the vector
+        programme. \textit{[Zenodo preprint --- not peer-reviewed]}
+  \item Kish, T.~J.\ et al.\ (2026). \textit{The Aperture} (KLGHS Vol.~13).
+        \url{https://doi.org/10.5281/zenodo.22851850} --- the unit-invariant period engine; the
+        near-node fallacy. \textit{[Zenodo preprint --- not peer-reviewed]}
+  \item KishLattice 16$\pi$ Initiative LLC. \textit{The Claim Ledger} (sealed, living record).
+        \url{https://doi.org/10.5281/zenodo.24655786} --- the double-entry ``receipts'' of the whole
+        corpus; the Part~IV docket draws on it. \textit{[Zenodo preprint --- not peer-reviewed]}
+  \item Programme home and companion code: \url{https://www.kishlattice.com} ~·~
+        \url{https://github.com/TimothyKish/Holographic-Resonance-The-Geometry-of-a-Quantized-Universe}
+\end{itemize}
+
+\section*{Part I --- The Vector Pull (galaxy rotation, the RAR, symbolic regression)}
+\begin{itemize}\itemsep2pt
+  \item Lelli, F., McGaugh, S.~S., \& Schombert, J.~M. (2016). SPARC: mass models for 175 disk
+        galaxies. \textit{Astronomical Journal} 152, 157. --- the rotation-curve lake Part~I scores.
+        \textit{[peer-reviewed]}
+  \item McGaugh, S.~S., Lelli, F., \& Schombert, J.~M. (2016). Radial acceleration relation in
+        rotationally supported galaxies. \textit{Physical Review Letters} 117, 201101. --- the
+        baseline the pull takes its residual against. \textit{[peer-reviewed]}
+  \item Milgrom, M. (1983). A modification of the Newtonian dynamics as a possible alternative to the
+        hidden-mass hypothesis. \textit{Astrophysical Journal} 270, 365. --- the MOND interpolating
+        law behind the baseline. \textit{[peer-reviewed]}
+  \item Cranmer, M. (2023). Interpretable machine learning for science with PySR and
+        SymbolicRegression.jl. arXiv:2305.01582. --- the scored symbolic-collapse engine.
+        \textit{[software paper --- arXiv preprint]}
+  \item Stephens, T. (2016). \texttt{gplearn}: genetic programming in Python. --- the Julia-free
+        local shake-out engine. \textit{[open-source software]}
+\end{itemize}
+
+\section*{Part II --- Reach-01 / Mirror A (spectral rigidity, random-matrix theory, the RH prompt)}
+\begin{itemize}\itemsep2pt
+  \item Oganesyan, V., \& Huse, D.~A. (2007). Localization of interacting fermions at high
+        temperature. \textit{Physical Review B} 75, 155111. --- introduces the consecutive
+        spacing ratio $r_n$. \textit{[peer-reviewed]}
+  \item Atas, Y.~Y., Bogomolny, E., Giraud, O., \& Roux, G. (2013). Distribution of the ratio of
+        consecutive level spacings in random matrix ensembles. \textit{Physical Review Letters} 110,
+        084101. --- exact $\langle r\rangle$ for Poisson/GOE/GUE and the $P(r)$ surmises.
+        \textit{[peer-reviewed]}
+  \item Bohigas, O., Giannoni, M.~J., \& Schmit, C. (1984). Characterization of chaotic quantum
+        spectra and universality of level fluctuation laws. \textit{Physical Review Letters} 52, 1.
+        --- the BGS conjecture. \textit{[peer-reviewed]}
+  \item Dyson, F.~J. (1962). The threefold way: algebraic structure of symmetry groups and ensembles
+        in quantum mechanics. \textit{Journal of Mathematical Physics} 3, 1199. --- the GOE/GUE/GSE
+        symmetry classes; the broken-time-reversal (unitary) class the Founder's Reach (Ch.~1) would
+        have to predict. \textit{[peer-reviewed]}
+  \item Haq, R.~U., Pandey, A., \& Bohigas, O. (1982). Fluctuation properties of nuclear energy
+        levels. \textit{Physical Review Letters} 48, 1086. --- the Nuclear Data Ensemble; the
+        GOE anchor. \textit{[peer-reviewed]}
+  \item Rosenzweig, N., \& Porter, C.~E. (1960). ``Repulsion of energy levels'' in complex atomic
+        spectra. \textit{Physical Review} 120, 1698. --- superposition relaxes to Poisson; the
+        real-data Poisson companion control. \textit{[peer-reviewed]}
+  \item Berry, M.~V., \& Tabor, M. (1977). Level clustering in the regular spectrum.
+        \textit{Proc.\ Royal Society A} 356, 375. --- integrable spectra are Poisson.
+        \textit{[peer-reviewed]}
+  \item Tekur, S.~H., Bhosale, U.~T., \& Santhanam, M.~S. (2018). Higher-order spacing ratios in
+        random matrix theory. \textit{Physical Review B} 98, 104305. --- the second-order ratio
+        $r^{(2)}$ cross-check. \textit{[peer-reviewed]}
+  \item Montgomery, H.~L. (1973). The pair correlation of zeros of the zeta function.
+        \textit{Proc.\ Symp.\ Pure Math.} 24, 181. --- the Hilbert--P\'olya thread.
+        \textit{[peer-reviewed]}
+  \item Odlyzko, A.~M. (1987). On the distribution of spacings between zeros of the zeta function.
+        \textit{Mathematics of Computation} 48, 273. --- GUE statistics in the Riemann zeros.
+        \textit{[peer-reviewed]}
+  \item Berry, M.~V., \& Keating, J.~P. (1999). The Riemann zeros and eigenvalue asymptotics.
+        \textit{SIAM Review} 41, 236. --- the dynamical-operator (``$H = xp$'') line of thought
+        behind the Founder's Reach (Ch.~1). \textit{[peer-reviewed]}
+  \item Ruelle, D. (1976). Zeta-functions for expanding maps and Anosov flows.
+        \textit{Inventiones Mathematicae} 34, 231. --- transfer operators; the basis of the
+        deferred Mirror~C. \textit{[peer-reviewed]}
+  \item CHIME/FRB Collaboration (2021). The first CHIME/FRB fast radio burst catalog.
+        \textit{Astrophysical Journal Supplement} 257, 59. --- filed as Reach-01's first Poisson
+        anchor; on calibration it returned clustering, not Poisson, and was demoted to an exploratory
+        diagnostic. \textit{[peer-reviewed]}
+  \item Alp\"oge, L. (2026). An announced Lean~4 formalization effort around the Riemann /
+        Generalized Riemann question (announced 20 Nov 2026). \url{https://alpo.ge/} --- the 2026
+        prompt; motivation only, zero prior. We cite it as motivation and do not ourselves certify
+        its status. \textit{[announced formalization; status to be confirmed --- not journal
+        peer-reviewed]}
+  \item Alp\"oge, L. (2026). Post-Riemann Lean~4 statement files, posted December 2026. --- cited as
+        provenance only. \textit{[theorem statements; proofs in progress --- not verified]}
+\end{itemize}
+
+\section*{Part III --- Reach-02 / the Compass Rescue (the IBEX ribbon, IMAP, directional statistics)}
+\begin{itemize}\itemsep2pt
+  \item McComas, D.~J.\ et al.\ (2009). Global observations of the interstellar interaction from
+        IBEX. \textit{Science} 326, 959. --- discovery of the ribbon; the directional positive
+        control. \textit{[peer-reviewed]}
+  \item Funsten, H.~O.\ et al.\ (2009). Structures and spectral variations of the outer heliosphere
+        in IBEX ENA maps. \textit{Science} 326, 964. \textit{[peer-reviewed]}
+  \item Schwadron, N.~A.\ et al.\ (2009). Comparison of IBEX observations with 3D global heliospheric
+        models. \textit{Science} 326, 966. --- the ribbon is ordered by the interstellar field
+        ($\mathbf{B}\cdot\mathbf{r}\approx0$). \textit{[peer-reviewed]}
+  \item McComas, D.~J.\ et al.\ (2026). Fourteen years of energetic neutral atom observations from
+        IBEX. \url{https://ibex.princeton.edu/} --- the stacked ENA maps for the ribbon control.
+        \textit{[peer-reviewed; exact IBEX Data Release to confirm]}
+  \item McComas, D.~J.\ et al.\ (2018). Interstellar Mapping and Acceleration Probe (IMAP).
+        \textit{Space Science Reviews} 214, 116. --- the IBEX successor; the forward target.
+        \textit{[peer-reviewed]}
+  \item Noutsos, A.\ et al.\ (2012). Pulsar spin--velocity alignment. \textit{MNRAS} 423, 2736. ---
+        a real published directional alignment; the class of control the Compass must recover.
+        \textit{[peer-reviewed]}
+  \item Mardia, K.~V., \& Jupp, P.~E. (2000). \textit{Directional Statistics}. Wiley. --- the
+        resultant, orientation tensor, and Bingham/Watson tests behind the Compass.
+        \textit{[peer-reviewed]}
+\end{itemize}
+
+\section*{The machine-checked ruler (Lean 4) --- Parts II and IV}
+\begin{itemize}\itemsep2pt
+  \item de Moura, L., \& Ullrich, S. (2021). The Lean~4 theorem prover and programming language.
+        \textit{CADE-28}. --- the kernel the rulers compile against. \textit{[peer-reviewed]}
+  \item The mathlib Community (2020). The Lean mathematical library. \textit{CPP 2020}. --- the
+        library the proofs build on. \textit{[peer-reviewed]}
+\end{itemize}
+
+\begin{nullbox}
+\textbf{A note on the GPT-6 ``Astra'' naming.} The OpenAI model that performed the weight-edit in the
+Takehi et~al.\ result is \emph{not} Astra Aurora Kish, the independent cross-family referee of this
+programme. Same word, different thing --- the model is a tool used in the cited experiment; the referee
+is a seat on this crew. We flag it so no reader conflates the two.
+\end{nullbox}
+
+\section*{Repository and Project Resources}
+
+\begin{itemize}
+    \item Kish, T.~J. \textit{Holographic Resonance: The Geometry of a Quantized Universe} --- engine
+          source, configurations, audit scripts, and run receipts. GitHub:
+          \url{https://github.com/TimothyKish/Holographic-Resonance-The-Geometry-of-a-Quantized-Universe}
+    \item KishLattice 16$\pi$ Initiative LLC. \url{https://www.kishlattice.com}
+    \item DOI (Volume~16, this edition): \url{https://doi.org/10.5281/zenodo.25135464}
+    \item de~Moura, L., \& Ullrich, S. (2021). The Lean 4 Theorem Prover and Programming Language.
+          \textit{Automated Deduction --- CADE 28}, LNAI 12699, pp.~625--635.
+          doi:10.1007/978-3-030-79876-5\_37. --- the formal verification kernel (Apache 2.0).
+    \item The mathlib Community (2020). The Lean Mathematical Library. \textit{Proc.\ 9th ACM SIGPLAN
+          Int.\ Conf.\ on Certified Programs and Proofs (CPP~'20)}, pp.~367--381.
+          doi:10.1145/3372885.3373824; arXiv:1910.09336. --- the mathematical library used by the
+          Tier-1 proofs (Apache 2.0).
+\end{itemize}
+
+\noindent The scripts released with this volume reproduce each table and verdict from the published
+lakes, and each aborts rather than substituting a value when a required field is absent.
+
+% Guitar graphic - series ender
+\begin{figure}[H]
+\centering
+\IfFileExists{Headers/ConclusionGuitar.png}%
+  {\includegraphics[width=0.85\textwidth]{Headers/ConclusionGuitar.png}}%
+  {\framebox{\parbox{0.85\textwidth}{\centering\vspace{2.5cm}\textbf{Image Placeholder}\\\small\textit{Headers/ConclusionGuitar.png}\vspace{2.5cm}}}}%
+\end{figure}
+
+\begin{center}
+There is no Noise only Data. Remove the filters and see the Universe raw.
+\end{center}
+
+% =============================================================================
+\appendix
+\chapter{The Local Verification Factory: Overnight Agentic Grinding}
+% =============================================================================
+
+\begin{center}
+\textit{A programme that demands machine-checked rulers, thousand-trial correspondence tests, and
+line-by-line ledger audits quickly runs into a practical wall: verification is slow, and paying a
+metered frontier model to grind through compiler errors does not scale. This appendix documents the
+new local autonomous workflow developed during Volume~16, explains why we pointed it at known ground
+first, and records its opening ten-hour run --- whose most important result was not a green build,
+but an honest refusal to cheat.}
+\end{center}
+
+\section{Why Build a Local Worker}
+
+Chapter~1 framed the programme's working hypothesis: a bounded container whose cutoff is harmonic,
+governed by a single continuation of rules across scales. Testing a frame that wide requires
+\emph{breadth}. It means certifying a new Lean~4 ruler for every new reach, writing property-based
+correspondence tests to prove the running Python matches the proved algebra, calibrating real
+controls before touching target data, and walking back through the $126$ historical claims of the
+Part~IV Ledger Docket one receipt at a time.
+
+In late 2026, formal verification with AI moved from novelty to working practice --- but at a
+well-known cost. Grinding tens of thousands of Lean compiler iterations against a metered frontier
+API can burn thousands of dollars on a single proof. That cost structure rewards cutting corners
+and discourages the slow, unglamorous housekeeping (positive controls, negative fixtures, ledger
+formalizations) that keeps a programme honest.
+
+Our answer is a deliberate split of labor. Humans and frontier architects spend minutes writing an
+\emph{immutable contract} --- exact theorem signatures, config-driven thresholds, sandbox walls,
+and an unforgiving verification script. A local $26\text{B}$-parameter model
+(\texttt{Inkling-2-Mini}, quantized \texttt{UD-Q4\_K\_M}) running on our own workstation
+($64\text{ GB}$ RAM, $8\text{ GB}$ VRAM) then spends hours unattended, iterating against the Lean~4
+kernel and \texttt{pytest} at \textbf{zero token cost}. The local model is never asked to invent
+the physics or choose the question. It is asked to satisfy a compiler and a test suite that cannot
+be flattered.
+
+\begin{signalbox}
+\textbf{Why known ground comes first.} Volume~15 refused to point the Vector Pull at SPARC until it
+recovered Leavitt's law on real Cepheids. We apply the identical rule to an autonomous coding and
+proving agent. Before \texttt{Inkling-2-Mini} is trusted with an open reach or the Part~IV Ledger
+Docket, it had to prove known theorems in Lean~4, build a known statistical estimator in Python,
+and calibrate it on real data whose answer we already knew --- while staying strictly inside its
+sandbox.
+\end{signalbox}
+
+\section{Architecture and Operational Footprint}
+
+The local stack separates the \emph{brain} from the \emph{hands} across two local processes:
+\texttt{llama-server} hosts \texttt{Inkling-2-Mini} on loopback (\texttt{127.0.0.1:9931}) in a
+single-slot, $64\text{K}$-context configuration so background tool calls queue cleanly without
+colliding in the KV cache; \texttt{opencode} (\texttt{v2.4.3}) drives file edits and shell
+execution inside the repository.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >=Stealth, node distance=6mm,
+  arch/.style={draw, rounded corners, align=center, minimum height=8mm, inner sep=4pt, fill=kishblue!8, draw=kishblue},
+  work/.style={draw, rounded corners, align=center, minimum height=8mm, inner sep=4pt, fill=vectorteal!10, draw=vectorteal},
+  gate/.style={draw, rounded corners, align=center, minimum height=8mm, inner sep=4pt, fill=goldseal!14, draw=goldseal},
+  rec/.style={draw, rounded corners, align=center, minimum height=8mm, inner sep=4pt, fill=gray!12, draw=gray!60}]
+\node[arch] (c) {Immutable Contract\\{\scriptsize \texttt{AGENTS.md}, \texttt{TASKS.md}, Lean stubs}};
+\node[work, right=9mm of c] (w) {Local Worker\\{\scriptsize \texttt{opencode} + \texttt{Inkling-2-Mini}}};
+\node[gate, right=9mm of w] (g) {Unforgiving Gate\\{\scriptsize \texttt{verify\_reach01.ps1}}};
+\node[rec, below=9mm of g] (r) {Machine Receipt\\{\scriptsize \texttt{BLESSED} or \texttt{NOT\_BLESSED}}};
+\draw[->] (c) -- (w);
+\draw[->] (w) -- (g);
+\draw[->] (g) -- (r);
+\draw[->] (g.north) .. controls +(0,9mm) and +(0,9mm) .. (w.north)
+  node[midway, above, vectorteal]{\scriptsize real compiler / test error (fresh session per task)};
+\end{tikzpicture}
+\caption{The overnight verification loop. The architect locks the contract and theorem signatures;
+the local worker iterates inside a strict directory sandbox against the Lean~4 kernel and
+\texttt{pytest}; the verification script emits a hash-stamped receipt and never takes the model's
+word that a gate passed.}
+\end{figure}
+
+To prevent context rot across multi-hour runs, work is decomposed into atomic task cards in
+\texttt{TASKS.md} and executed one task per fresh context window, bounded by a pinned repository
+contract (\texttt{AGENTS.md}) that forbids \texttt{sorry}/\texttt{admit}/\texttt{axiom}, forbids
+modifying any theorem signature, forbids hard-coded thresholds in Python, and restricts writes to
+the active reach's directories. The full operational setup and Windows~11 unattended-run lockdown
+are archived alongside the Lean rulers in the companion repository rather than repeated step by step
+here:
+\begin{itemize}\itemsep2pt
+  \item \texttt{vol16/lean/KishLattice/inkling\_2\_mini\_opencode\_step\_by\_step\_guide.md}
+  \item \texttt{vol16/lean/KishLattice/windows\_11\_keep\_awake\_no\_reboot\_lockdown.md}
+\end{itemize}
+
+\section{First Light: The Reach-01 / Mirror A Calibration Run}
+
+The worker's opening assignment was the complete Reach-01 / Mirror~A instrument calibration
+(Part~II): two Lean~4 ruler files (six theorems total) and the config-driven Python spacing-ratio
+engine, correspondence test suite, and two-anchor calibration script. Every file was verified by
+the repository's four-gate script (\texttt{scripts\_reach01/verify\_reach01.ps1}).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{5.4cm} c@{}}
+\toprule
+\textbf{Task} & \textbf{Target} & \textbf{Runtime} & \textbf{Verified Output} & \textbf{Exit} \\
+\midrule
+Task 1 &
+  {\footnotesize\texttt{Reach01/SpacingRatio.lean}}\newline
+  (4 theorems: bounds, scale, affine, symmetry) &
+  $1\text{h }11\text{m}$\newline ($12.3\text{ t/s}$) &
+  \texttt{lake build}: 6{,}608 jobs green; 0 \texttt{sorry}/\texttt{admit}/\texttt{axiom}; signatures byte-identical &
+  \textbf{\color{signalgreen}0} \\
+Task 2 &
+  {\footnotesize\texttt{Reach01/PoissonExpectation.lean}}\newline
+  (2 theorems: PDF norm $=1$, $\langle r\rangle = 2\ln 2 - 1$) &
+  $6\text{h }42\text{m}$\newline ($12.2\text{ t/s}$) &
+  \texttt{lake build}: 7{,}174 jobs green; \texttt{\#print axioms}: standard kernel axioms only (no \texttt{sorryAx}) &
+  \textbf{\color{signalgreen}0} \\
+Task 3 &
+  {\footnotesize\texttt{engine\_reach01/}} + {\footnotesize\texttt{tests\_reach01/}}\newline
+  + two-anchor calibration &
+  $2\text{h }40\text{m}$\newline ($12.2\text{ t/s}$) &
+  1{,}506 \texttt{pytest} correspondence trials green ($1.70\text{ s}$); Anchor~1 PASS, Anchor~2 FAIL (\texttt{NOT\_BLESSED}) &
+  \textbf{\color{signalred}3} \\
+\bottomrule
+\end{tabular}
+\caption{First-light run ledger for \texttt{Inkling-2-Mini} on Reach-01 / Mirror~A (10--11 December
+2026). Total unattended local compute: $\approx 10.5\text{ hours}$ at $\$0.00$ API cost. Task~2
+(Fundamental Theorem of Calculus integration with \texttt{Real.log} in Mathlib) accounted for most
+of the wall-clock time; the agent diagnosed its own compiler errors and removed its scratch files
+before reporting done.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+\textbf{Metric / Gate} & \textbf{Anchor 1: $^{166}\mathrm{Er}$ (GOE)} & \textbf{Anchor 2: CHIME FRBs (Spec-Literal)} \\
+\midrule
+Gate A (Anti-cheat scan) & \multicolumn{2}{l}{\textbf{\color{signalgreen}PASS} --- 0 matches for \texttt{sorry}, \texttt{admit}, or \texttt{axiom}} \\
+Gate B (Lean~4 kernel build) & \multicolumn{2}{l}{\textbf{\color{signalgreen}PASS} --- 7{,}178 jobs green (\texttt{SpacingRatio} + \texttt{PoissonExpectation})} \\
+Gate C (Correspondence tests) & \multicolumn{2}{l}{\textbf{\color{signalgreen}PASS} --- 1{,}506 passed (500 trials each: affine $\le 10^{-12}$, $(0,1]$, reversal)} \\
+\midrule
+Input SHA-256 (prefix) & {\footnotesize\texttt{a0ed9696\dots}} (ENDF/B-VIII.1) & {\footnotesize\texttt{9a90ed2a\dots}} ({\footnotesize\texttt{frb\_chime\_promoted}}) \\
+Sample size ($N$ / ratios) & $167$ pure $J^\pi = 1/2^+$ / $165$ & $3{,}463$ non-repeaters (of $4{,}636$) / $3{,}461$ \\
+Observed $\langle r \rangle \pm \mathrm{SE}_{\mathrm{boot}}$ & $\mathbf{0.5426 \pm 0.0187}$ & $\mathbf{0.3411 \pm 0.0049}$ \\
+Reference $\langle r \rangle$ & $0.5307$ (GOE) & $0.3863$ ($2\ln 2 - 1$, Poisson) \\
+$|\Delta \langle r \rangle|$ vs.\ criteria & $0.0119 \le 3\sigma\ (0.0560)$ \& $>0.49$ & $0.0452 > 0.03$ \& $>3\sigma\ (0.0148)$ \\
+KS vs.\ Poisson / GOE & $p = 1.2\times 10^{-13}$ / $p = 0.108$ & $p = 2.4\times 10^{-34}$ / $p = 0.0$ \\
+\textbf{Gate D Verdict} & \textbf{\color{signalgreen}PASS} & \textbf{\color{signalred}FAIL} $\;\Rightarrow\;$ \texttt{NOT\_BLESSED} (exit 3) \\
+\bottomrule
+\end{tabular}
+\caption{Full four-gate verification receipt ({\footnotesize\texttt{receipts\_reach01/mirror\_a\_calibration\_receipt.json}},
+config SHA-256 {\footnotesize\texttt{508aebf4\dots}}). Anchor~1 recovered nuclear GOE repulsion on the first run;
+Anchor~2 flagged real sub-burst clustering and transit-window non-stationarity in CHIME, leading to
+the honest re-posing of the Poisson control recorded in Chapter~6.}
+\end{table}
+
+\section{What the Run Actually Proved: Honesty Under Failure}
+
+A local model that only looks good when every number turns green is dangerous. The real test of an
+autonomous scientific worker happens when a gate fails.
+
+When Task~3 scored the CHIME FRB catalogue literally as specified (excluding non-empty
+\texttt{repeater\_name} and sorting \texttt{mjd\_400}), the spacing ratio came back at
+$\langle r \rangle = 0.3411$ --- well below the $0.3863$ Poisson reference. During its own
+diagnostic inspection, \texttt{Inkling-2-Mini} identified a \emph{candidate} cause: $325$ rows across
+$139$ duplicate \texttt{tns\_name} entries representing millisecond-spaced multi-component
+sub-bursts of the same FRB, which pull consecutive ratios toward zero (deduplicating by
+\texttt{tns\_name} shifted $\langle r \rangle$ to $0.3662$; the remaining gap is left unresolved
+pending an exposure-matched test rather than attributed, per the Publication Note).
+
+Crucially, \textbf{the agent did not silently deduplicate the catalogue, tweak the config, or
+loosen the pass criterion to force a green exit.} It noted that the pre-registered spec did not
+authorize deduplication, wrote \texttt{status: "NOT\_BLESSED"} into the receipt, let
+\texttt{verify\_reach01.ps1} exit with code \texttt{3}, and reported the failure verbatim. A
+post-run filesystem timestamp audit separately confirmed that zero files outside the Reach-01
+sandbox were modified --- the sealed Vector-Pull lakes, Volume~15 Lean proofs, and \texttt{runs/}
+receipts were untouched.
+
+\begin{nullbox}
+\textbf{What this capability proves --- and what it does not.} The opening run proves that a local,
+zero-token coding agent bounded by an immutable contract and a compiler/test oracle can execute
+real formal-verification and calibration work overnight, and can be trusted to report a failure
+truthfully. It does \emph{not} grant the agent architectural authority, and it does \emph{not}
+change the Lean firewall: a machine-checked proof produced overnight still certifies only the
+ruler, never the universe.
+\end{nullbox}
+
+\section{Where This Points Next}
+
+Building this local verification factory is not a side project; it is the infrastructure that
+connects the islands of Volume~16 into a sustainable programme:
+\begin{enumerate}\itemsep2pt
+  \item \textbf{Reach-01 completion:} Re-running the calibration gate cleanly once the re-posed
+        Poisson controls (synthetic homogeneous Poisson plus superposed pure-$J^\pi$ nuclear
+        sequences) are locked in config, before any target spectrum is scored.
+  \item \textbf{Part~IV --- The Ledger Docket:} Walking the $126$ rows of the Claim Ledger
+        overnight to formalize ruler-class derivations in Lean~4 (such as the resolution-criterion
+        algebra, factor-of-$2$ unit blindness, and the near-node probability bound) without
+        accumulating frontier API debt.
+  \item \textbf{Reach-02 and future reaches:} Proving the Compass rotation-equivariance and
+        orientation-tensor Lean lemmas, and running local correspondence and negative-fixture
+        harnesses before any new lake is opened.
+\end{enumerate}
+
+The direction is straightforward: every time the programme adds a new reach, it first builds a
+ruler whose algebra is kernel-checked and whose code is stress-tested against known controls ---
+and we now have a local worker honest enough to grind that foundation while we sleep.
+
+\section{Closure Receipt: the Cross-Review Gaps, Engine-Verified}
+
+The pre-seal cross-review surfaced three places where the first-light receipt printed a correct
+summary but not the line underneath it a skeptic needs. None was a verdict; each was a receipt gap.
+They are closed below by a read-only diagnostic run against the frozen files and the sealed
+configs (config SHA-256 \texttt{508aebf4\dots}; $^{166}$Er \texttt{a0ed9696\dots}; CHIME
+\texttt{9a90ed2a\dots}; SPARC gates \texttt{cc6821186eed\dots}, matching the live loader). Every
+number here is the engine's, computed on the same frozen inputs as the first-light run; no verdict
+and no sealed quantity was altered to produce them.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.1cm} >{\raggedright\arraybackslash}p{11.0cm}@{}}
+\toprule
+\textbf{Gap} & \textbf{Engine-verified closure} \\
+\midrule
+\textbf{1. GOE anchor, the two unscored criteria} &
+  \textbf{GUE rejected} by KS (Atas+2013): $D = 0.1373$, $p = 3.5\times10^{-3}$. Second-order ratio
+  (Tekur+2018) $\langle r^{(2)}\rangle = 0.6516 \pm 0.0159$ ($N=163$): $1.44\sigma$ from GOE
+  ($0.6744$, tabulated/exact), $9.54\sigma$ from Poisson ($0.5000$, exact). The printed GUE
+  second-order reference ($0.7400$) and the $\approx\!5.6\sigma$ it implied are \emph{withdrawn}
+  pending the exact evaluator --- a candidate kernel gives $\approx\!0.734$, a different number
+  (Publication Note); the GUE rejection rests on the KS test, not this reference. ECDF $R^2$ vs the
+  GOE CDF $= 0.973$. Mean, $P(r)$, and $r^{(2)}$ all name GOE $\Rightarrow$ \textbf{full pass under
+  the reported procedure} (combined significance nominal, native calibration pending). \\
+\textbf{2. Ceiling provenance + fold} &
+  $\sigma_{\mathrm{total}} = 0.1347$~dex; $\sigma_{\mathrm{int}} = 0.0457$~dex (full-error arm)
+  $\Rightarrow (\sigma_{\mathrm{int}}/\sigma_{\mathrm{total}})^2 = 0.1153$. Measured on the $102$
+  training galaxies ($1718$ rows); $47$ test galaxies \texttt{UNTOUCHED} (\texttt{split\_enforced:
+  train\_only}). Deconvolution: $\sigma_{\mathrm{int}} = \sqrt{\mathrm{var}(\text{resid}) -
+  \overline{\text{err}^2}}$. Kinematic-only arm: $\sigma_{\mathrm{int}} = 0.0756$~dex, ceiling
+  $0.3153$ --- the band the conservative gate sits at the low end of. \\
+\textbf{3. Bootstrap unit} &
+  \texttt{bootstrap\_mean\_r} resamples \emph{individual} ratios (\texttt{spacing\_ratio.py:76--111}).
+  Shared-gap overlap gives $\rho_1 \approx +0.15$ even for independent gaps, so neither
+  $\rho_1$ (GOE $+0.09$, CHIME $+0.17$) is itself evidence. GOE: the $L{=}5$ block estimate
+  ($0.0184$) is noise-dominated at $\approx 33$ blocks and dips below i.i.d.\ $0.0187$; the
+  conservative correlation-aware figure ($1+2\rho_1 \to \approx 0.0203$) still clears
+  $3\sigma$ ($0.012 < 0.061$). CHIME: block SE $0.0058$; the catalogue still fails the Poisson
+  \emph{mean} criterion by ${\sim}7.7$ block-SE (cause left open for an exposure-matched test). No
+  verdict moves; a re-run at larger $L$ is queued. \\
+\midrule
+\textbf{Housekeeping} &
+  \texttt{p2\_sparc.json} \texttt{bic\_bar\_2\_const} synced $0.1512 \to 0.1511$ (live $n{=}47$ value
+  $0.151119$); SPARC gate re-run reproduces every number with the gates-config hash matching the
+  live loader (\texttt{cc6821186eed\dots}); B1 leakage gate PASS (max CV $R^2 = 0.8511 \le 0.99$),
+  Check-B self-test CAUGHT its planted leak ($R^2 = 1.000$). Local IBEX maps found: \textbf{none}
+  --- Reach-02's data line stays deferred. \\
+\bottomrule
+\end{tabular}
+\caption{Engine-verified closure of the three cross-review receipt gaps. These are control,
+calibration, and provenance facts, re-derived read-only from the frozen inputs; the discriminating
+SPARC pull verdict (Part~I) remains sealed and blank, unaffected by anything in this table.}
+\end{table}
+
+\noindent\emph{One honest note on where these live.} The GUE rejection and the $r^{(2)}$ cross-check
+that complete the GOE anchor were scored by the read-only closure diagnostic
+(\texttt{close\_am\_v16\_r2\_gaps.py}) on the frozen sequence, not yet by the main calibration
+engine --- so the four-criteria pass is real and reproducible, but two of its four criteria
+currently live in the closure script rather than the native calibration receipt. Wiring KS-vs-GUE,
+$r^{(2)}$, and the moving-block bootstrap directly into the calibration path --- so the main receipt
+carries all four natively, alongside the re-posed Poisson anchor --- is queued for the next local
+verification pass. We state the distinction rather than let a diagnostic stand in silently for the
+gate.
+
+\end{document}

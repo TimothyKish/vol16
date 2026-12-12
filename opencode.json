@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "llama-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Inkling-2-Mini (llama-server)",
+      "options": {
+        "baseURL": "http://127.0.0.1:9931/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "inkling-2-mini": {
+          "name": "Inkling-2-Mini",
+          "limit": { "context": 65536, "output": 8192 }
+        }
+      }
+    }
+  },
+  "model": "llama-local/inkling-2-mini"
+}

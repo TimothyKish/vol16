@@ -1,0 +1,100 @@
+{
+  "status": "NOT_BLESSED",
+  "reference_values": {
+    "poisson_mean_r": 0.3862943611198906,
+    "goe_mean_r": 0.5307,
+    "gue_mean_r": 0.5996
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "config_path": "configs_reach01\\mirror_a_cal.json",
+  "config_sha256": "508aebf4d6129ca14b3e0c7c761230ddff524cbc2d895d40f43274d30f05ebde",
+  "anchors": [
+    {
+      "id": "anchor1_nuclear_goe",
+      "input_path": "lakes_reach01/controls/anchor1_nuclear_goe/Er166_swave_half_plus.csv",
+      "input_sha256": "a0ed9696b6a10f42883818d1f18890f47155af6a6c5f9d04ded506fa4b135d99",
+      "n_levels_input": 167,
+      "n_levels_used": 167,
+      "n_ratios": 165,
+      "ascending_input_verified": true,
+      "required_j": "0.5",
+      "required_parity": "+",
+      "pure_j_parity_verified": true,
+      "mean_r": 0.542558607616515,
+      "se_boot": 0.018681988032445716,
+      "expected_mean_r": 0.5307,
+      "abs_diff": 0.011858607616515027,
+      "min_mean_r_floor": 0.49,
+      "max_se_sigma": 3.0,
+      "floor_criterion_pass": true,
+      "se_sigma_criterion_pass": true,
+      "ks": {
+        "poisson": {
+          "statistic": 0.299758319390219,
+          "pvalue": 1.207977823808111e-13,
+          "statistic_location": 0.36060100166944703,
+          "statistic_sign": -1,
+          "cdf": "F_P(r) = 2r/(1+r)  (Atas+2013)"
+        },
+        "goe": {
+          "statistic": 0.09303689704114826,
+          "pvalue": 0.107825718681956,
+          "statistic_location": 0.6013824884792677,
+          "statistic_sign": 1,
+          "cdf": "F_GOE(r) = 2r^2/(1+r^2)  (Wigner surmise)"
+        }
+      },
+      "status": "PASS",
+      "pass": true
+    },
+    {
+      "id": "anchor2_chime_poisson",
+      "input_path": "lakes/inputs_promoted/frb_chime_promoted.jsonl",
+      "input_sha256": "9a90ed2a93ebca5acd011540b67de86b4194220101582e35113b8243d7550ed5",
+      "time_field": "_raw_payload.mjd_400",
+      "repeater_field": "_raw_payload.repeater_name",
+      "exclude_repeaters": true,
+      "n_lines_input": 4636,
+      "n_events_total_after_exclusion": 3463,
+      "n_ratios": 3461,
+      "ascending_input_verified": false,
+      "ascending_after_sort_verified": true,
+      "mean_r": 0.34113052989082104,
+      "se_boot": 0.0049285532712607955,
+      "expected_mean_r": 0.3862943611198906,
+      "abs_diff": 0.04516383122906953,
+      "max_abs_diff": 0.03,
+      "max_se_sigma": 3.0,
+      "abs_diff_criterion_pass": false,
+      "se_sigma_criterion_pass": false,
+      "ks": {
+        "poisson": {
+          "statistic": 0.10604775050810408,
+          "pvalue": 2.3958032057309303e-34,
+          "statistic_location": 0.08121933711477543,
+          "statistic_sign": 1,
+          "cdf": "F_P(r) = 2r/(1+r)  (Atas+2013)"
+        },
+        "goe": {
+          "statistic": 0.3680076951677911,
+          "pvalue": 0.0,
+          "statistic_location": 0.3176223170375203,
+          "statistic_sign": 1,
+          "cdf": "F_GOE(r) = 2r^2/(1+r^2)  (Wigner surmise)"
+        }
+      },
+      "status": "FAIL",
+      "pass": false
+    }
+  ],
+  "overall": {
+    "anchor1_status": "PASS",
+    "anchor2_status": "FAIL",
+    "both_passed": false,
+    "n_anchors_passed": 1,
+    "n_anchors_total": 2
+  }
+}

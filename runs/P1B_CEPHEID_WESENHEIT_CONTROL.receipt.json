@@ -1,0 +1,22 @@
+{
+  "run_id": "P1B_CEPHEID_WESENHEIT_CONTROL",
+  "executed_utc": "2026-12-10T18:18:04.666875+00:00",
+  "lake": "P1b_Gaia_Cepheids_Wesenheit",
+  "lake_sealed_root_digest": "5aa9c0e98716eec815ab2f21600b990ef6d4772131cf60841ec88f176c48054f",
+  "config_md5": "83d1b4d3fc1adf9930a23a485e388f688f33ce53318d6a79b84d372ccecc86b2",
+  "n": 577,
+  "B1_max_cv_r2": 0.7238,
+  "B1_arms": {
+    "linear_native": 0.7238,
+    "trees_native": 0.606
+  },
+  "selftest_ingredients_cv_r2": 1.0,
+  "leavitt_slope": -3.3533,
+  "leavitt_r2": 0.7067,
+  "leavitt_t_slope": -37.22,
+  "scramble_p": 0.0,
+  "scramble_null_max": 0.018,
+  "recovery_r2_min": 0.5,
+  "recovery_met": true,
+  "verdict": "INSTRUMENT VALIDATED; recovery bar R^2>=0.5 MET"
+}

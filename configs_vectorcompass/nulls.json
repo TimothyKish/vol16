@@ -1,0 +1,8 @@
+{
+  "_doc": "Three directional nulls. scramble is the spine: always on, tunable=false. The others are tunable so their effect is measurable.",
+  "isotropic":  { "enabled": true, "tunable": true,  "n_draws": 2000, "construction": "normalize(Gaussian_3)", "_note": "baseline A_iso; FOOLABLE by survey footprint." },
+  "rotation":   { "enabled": true, "tunable": true,  "n_frames": 2000, "construction": "random SO(3)/SO(4) applied to lattice axes", "_note": "is the lattice FRAME special, not just any frame?" },
+  "scramble":   { "enabled": true, "tunable": false, "construction": "shuffle magnitude<->direction pairing", "_note": "SPINE. preserves both marginals incl. footprint; breaks only genuine coupling." },
+  "lock_rule":  { "_doc": "A vector lock counts ONLY if it clears all three. Direction channel also requires multi-axis structure (a single dipole is not a lattice).", "require": ["isotropic","rotation","scramble"], "z_lock": 3.0, "multi_axis_tau1_max": 0.6 },
+  "look_elsewhere": { "_doc": "Corrected for axis count and frame search before any ruling.", "method": "max-over-trials ratio vs scramble max" }
+}

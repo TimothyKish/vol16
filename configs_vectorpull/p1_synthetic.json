@@ -1,0 +1,25 @@
+{
+  "_doc": "P1 SYNTHETIC Leavitt control — Vol 15 Vector Pull FIRST LIGHT. Instrument validation on a KNOWN injected law (a=-2.43, sigma=0.25). The real-data pull is pre-registered for Vol 16; no real pull is claimed in Vol 15.",
+  "_synthetic": true,
+  "lake": "P1_Synthetic_Leavitt",
+  "run_id": "P1_SYNTHETIC_LEAVITT_CONTROL",
+  "lake_file": "synth_leavitt_lake.csv",
+  "features_X": ["log10_P"],
+  "target_y": "abs_mag_G",
+  "injected_law": {"a_true": -2.43, "b_true": -1.60, "sigma": 0.25, "n": 400},
+  "pipeline": {
+    "strict_non_null": ["log10_P", "abs_mag_G"],
+    "leakage_threshold": 0.99,
+    "scramble_reps": 1000,
+    "scramble_seed": 0,
+    "recovery_r2_min": 0.50
+  },
+  "selftest": {
+    "_doc": "Ingredients back-solved from abs_mag_G -> reconstruction R^2 = 1.0 by construction.",
+    "mag_col": "phot_g_mean_mag",
+    "parallax_col": "parallax",
+    "extinction_col": "ag_gspphot",
+    "parallax_zp_uas": -17
+  },
+  "role": "SYNTHETIC positive control: recover a KNOWN Leavitt law (gate passes ~0.9, self-test 1.0, slope ~ -2.43, scramble dead, recovery bar MET on clean synthetic ingredients)"
+}

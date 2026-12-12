@@ -1,0 +1,30 @@
+{
+  "_doc": "Per-lake pre-seal gates for P2_SPARC (AM-VLM-01-R3 signed off 2026-12-10).",
+  "lake": "P2_SPARC",
+  "leakage_audit": {
+    "R2_kill_threshold": 0.99,
+    "train_allowed_max_cv_r2": 0.8511,
+    "selftest_kinematic_max_cv_r2": 1.0
+  },
+  "resolution_gate": {
+    "error_arm": "Arm B (full McGaugh+2016 error budget incl. 25% stellar M/L scatter)",
+    "total_scatter_dex": 0.1347,
+    "intrinsic_scatter_dex": 0.0457,
+    "ceiling_measured": 0.1153,
+    "n_galaxies": 47,
+    "bic_bar_1_const": 0.0787,
+    "bic_bar_2_const": 0.1511,
+    "max_winnable_constants": 1,
+    "_receipt": "runs/P2_SPARC_GATE1_RESOLUTION.receipt.json"
+  },
+  "systematics_sweep": {
+    "upsilon_star_range": [0.70, 1.25],
+    "upsilon_star_step": 0.05,
+    "train_preferred_upsilon_mult": 1.00,
+    "distance_perturb": "galaxy-level Gaussian N(0, e_D_mpc), 100 MC draws (g_obs, g_bar ~ 1/D)",
+    "inclination_perturb": "galaxy-level Gaussian N(0, e_Inc_deg) clipped [15,89] deg, 100 MC draws (g_obs ~ 1/sin^2 i)",
+    "survival_criterion": "Candidate law must clear 1-constant BIC bar (0.0787) at data-preferred Upsilon* AND remain sign/form-stable across >=80% of (D, i) MC draws.",
+    "_receipt": "runs/P2_SPARC_GATE2_MLL_SWEEP_DESIGN.receipt.json"
+  },
+  "pre_registered_expectation": "NULL: recover the RAR, add nothing, unless a concise <=1-constant law beats it on the 47-galaxy held-out test fold and transfers to a deduplicated independent survey."
+}

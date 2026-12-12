@@ -1,0 +1,27 @@
+{
+  "engine": "vectorcompass",
+  "run_timestamp": "20261122_210247",
+  "generated_utc": "2026-11-22 21:02:49 UTC",
+  "elapsed_s": 2.33,
+  "n_targets": 1,
+  "plugins": [
+    {
+      "plugin": "report_01_summary",
+      "status": "ok",
+      "files": [
+        "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol15\\reports_vectorcompass\\output\\run_20261122_210247\\00_summary_compass.md"
+      ]
+    },
+    {
+      "plugin": "report_02_fingerprint",
+      "status": "ok",
+      "files": [
+        "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol15\\reports_vectorcompass\\output\\run_20261122_210247\\C1_Pulsar_Spin_Velocity_fingerprint.png"
+      ]
+    }
+  ],
+  "files": [
+    "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol15\\reports_vectorcompass\\output\\run_20261122_210247\\00_summary_compass.md",
+    "C:\\Users\\timot\\Downloads\\Science\\src\\Unification\\vol15\\reports_vectorcompass\\output\\run_20261122_210247\\C1_Pulsar_Spin_Velocity_fingerprint.png"
+  ]
+}

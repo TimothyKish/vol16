@@ -1,0 +1,1 @@
+{"backend":"gplearn_local_shakeout","constants":[],"depth":2,"expression":"div(add(X0, X0), X1)","maxsize":7,"nodes":5,"operators":["add","sub","mul","div","log","sqrt"],"seed":7,"tokens":[{"kind":"op","name":"div"},{"kind":"op","name":"add"},{"index":0,"kind":"feature"},{"index":0,"kind":"feature"},{"index":1,"kind":"feature"}]}

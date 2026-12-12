@@ -1,0 +1,6 @@
+# KishLattice Agent Contract (vol16 — Reach-01 / Mirror A)
+
+1. **Zero Cheating in Lean 4:** NEVER leave `sorry` or `admit`, NEVER add `axiom`, and NEVER modify any theorem signature in `lean/KishLattice/Reach01/SpacingRatio.lean` or `lean/KishLattice/Reach01/PoissonExpectation.lean`.
+2. **Zero Silent Defaults in Python:** All paths and thresholds MUST be read from `configs_reach01/mirror_a_cal.json`. Abort immediately if any required file, column, or value is missing, NaN, unsorted, or mixed-J^pi.
+3. **Strict Sandbox Isolation:** Work ONLY inside `lean/KishLattice/Reach01/`, `engine_reach01/`, `tests_reach01/`, and `receipts_reach01/`. Read `configs_reach01/`, `lakes_reach01/`, and `lakes/inputs_promoted/frb_chime_promoted.jsonl` strictly read-only. NEVER touch `P-Series/`, `lakes_vectorpull/`, `configs_vectorpull/`, `engine_vectorpull/`, `scripts_vectorpull/`, `engine_vectorcompass/`, or `runs/`.
+4. **Verify Before Claiming Done:** Run `powershell -File scripts_reach01\verify_reach01.ps1` (or the exact task verify command) and report the real exit code and receipt values.

@@ -1,0 +1,305 @@
+{
+  "run_id": "P2_SPARC_GATE2_MLL_SWEEP_DESIGN",
+  "executed_utc": "2026-12-12T00:41:04.719559+00:00",
+  "lake": "P2_SPARC",
+  "lake_sealed_root_digest": "2528767e56f2a4c1da2591321eaa082347cd7464a7cf5c242f0f9055aa808ef0",
+  "pull_config_sha256": "03e2d8134a72568c7da42761aeb5700204f1f48055f9fed7e1bec7304ebcdc14",
+  "gates_config_sha256": "cc6821186eeda6a8b869f323866b984b7790a065468b8d4743ace28d2031ff4f",
+  "split_enforced": "train_only (test galaxies untouched)",
+  "train_rows": 1718,
+  "train_galaxies": 102,
+  "test_galaxies_heldout_untouched": 47,
+  "bic_bar_1_const_live": 0.078653,
+  "bic_n_galaxies_budget": 47,
+  "locked_sweep_protocol": {
+    "upsilon_multiplier_grid": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25
+    ],
+    "fiducial_upsilon": {
+      "disk": 0.5,
+      "bulge": 0.7
+    },
+    "distance_perturbation": "galaxy-level Gaussian N(0, e_D_mpc), 100 MC draws (g_obs, g_bar ~ 1/D)",
+    "inclination_perturbation": "galaxy-level Gaussian N(0, e_Inc_deg) clipped [15,89] deg, 100 MC draws (g_obs ~ 1/sin^2 i)",
+    "survival_criterion": "Candidate law must clear 1-constant BIC bar (0.0787) at data-preferred Upsilon* AND remain sign/form-stable across >=80% of (D, i) MC draws."
+  },
+  "train_preferred_upsilon": {
+    "multiplier_m": 1.0,
+    "effective_upsilon_disk": 0.5,
+    "effective_upsilon_bulge": 0.7,
+    "min_rar_rms_dex": 0.13484
+  },
+  "linear_diagnostic_by_feature": {
+    "radius_norm": {
+      "preferred_upsilon": 1.0,
+      "law_r2_at_preferred": 0.0,
+      "rms_at_preferred": 0.1348,
+      "artifact": true,
+      "verdict": "mass-model ARTIFACT (no law at preferred Upsilon*)"
+    },
+    "surface_brightness": {
+      "preferred_upsilon": 1.0,
+      "law_r2_at_preferred": 0.001,
+      "rms_at_preferred": 0.1348,
+      "artifact": true,
+      "verdict": "mass-model ARTIFACT (no law at preferred Upsilon*)"
+    },
+    "gas_fraction": {
+      "preferred_upsilon": 1.0,
+      "law_r2_at_preferred": 0.038,
+      "rms_at_preferred": 0.1348,
+      "artifact": true,
+      "verdict": "mass-model ARTIFACT (no law at preferred Upsilon*)"
+    }
+  },
+  "mc_distance_inclination_baseline": {
+    "n_mc_draws": 100,
+    "seed": 20261210,
+    "baseline_rms_dex": 0.13484,
+    "distance_perturbed_rms_dex": {
+      "mean": 0.1399,
+      "std": 0.00377,
+      "p95": 0.14663
+    },
+    "inclination_perturbed_rms_dex": {
+      "mean": 0.14825,
+      "std": 0.00633,
+      "p95": 0.15983
+    }
+  },
+  "full_upsilon_grids": {
+    "radius_norm": [
+      {
+        "upsilon": 0.7,
+        "rms_dex": 0.15974844438837618,
+        "law_r2": 0.023,
+        "coeff": -0.0548
+      },
+      {
+        "upsilon": 0.75,
+        "rms_dex": 0.15192451057727988,
+        "law_r2": 0.017,
+        "coeff": -0.0455
+      },
+      {
+        "upsilon": 0.8,
+        "rms_dex": 0.14568939348267598,
+        "law_r2": 0.011,
+        "coeff": -0.0369
+      },
+      {
+        "upsilon": 0.85,
+        "rms_dex": 0.1409602837297785,
+        "law_r2": 0.007,
+        "coeff": -0.0289
+      },
+      {
+        "upsilon": 0.9,
+        "rms_dex": 0.1376462642152879,
+        "law_r2": 0.004,
+        "coeff": -0.0213
+      },
+      {
+        "upsilon": 0.95,
+        "rms_dex": 0.1356443473298779,
+        "law_r2": 0.002,
+        "coeff": -0.0142
+      },
+      {
+        "upsilon": 1.0,
+        "rms_dex": 0.13483920507673736,
+        "law_r2": 0.0,
+        "coeff": -0.0075
+      },
+      {
+        "upsilon": 1.05,
+        "rms_dex": 0.13510604143372834,
+        "law_r2": 0.0,
+        "coeff": -0.0011
+      },
+      {
+        "upsilon": 1.1,
+        "rms_dex": 0.13631545995906338,
+        "law_r2": 0.0,
+        "coeff": 0.0049
+      },
+      {
+        "upsilon": 1.15,
+        "rms_dex": 0.1383389499954202,
+        "law_r2": 0.001,
+        "coeff": 0.0107
+      },
+      {
+        "upsilon": 1.2,
+        "rms_dex": 0.1410538163415817,
+        "law_r2": 0.002,
+        "coeff": 0.0162
+      },
+      {
+        "upsilon": 1.25,
+        "rms_dex": 0.14434684484699742,
+        "law_r2": 0.004,
+        "coeff": 0.0215
+      }
+    ],
+    "surface_brightness": [
+      {
+        "upsilon": 0.7,
+        "rms_dex": 0.15974844438837618,
+        "law_r2": 0.015,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 0.75,
+        "rms_dex": 0.15192451057727988,
+        "law_r2": 0.011,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 0.8,
+        "rms_dex": 0.14568939348267598,
+        "law_r2": 0.008,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 0.85,
+        "rms_dex": 0.1409602837297785,
+        "law_r2": 0.006,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 0.9,
+        "rms_dex": 0.1376462642152879,
+        "law_r2": 0.004,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 0.95,
+        "rms_dex": 0.1356443473298779,
+        "law_r2": 0.002,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 1.0,
+        "rms_dex": 0.13483920507673736,
+        "law_r2": 0.001,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 1.05,
+        "rms_dex": 0.13510604143372834,
+        "law_r2": 0.0,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 1.1,
+        "rms_dex": 0.13631545995906338,
+        "law_r2": 0.0,
+        "coeff": 0.0
+      },
+      {
+        "upsilon": 1.15,
+        "rms_dex": 0.1383389499954202,
+        "law_r2": 0.0,
+        "coeff": -0.0
+      },
+      {
+        "upsilon": 1.2,
+        "rms_dex": 0.1410538163415817,
+        "law_r2": 0.0,
+        "coeff": -0.0
+      },
+      {
+        "upsilon": 1.25,
+        "rms_dex": 0.14434684484699742,
+        "law_r2": 0.001,
+        "coeff": -0.0
+      }
+    ],
+    "gas_fraction": [
+      {
+        "upsilon": 0.7,
+        "rms_dex": 0.15974844438837618,
+        "law_r2": 0.161,
+        "coeff": -0.2257
+      },
+      {
+        "upsilon": 0.75,
+        "rms_dex": 0.15192451057727988,
+        "law_r2": 0.133,
+        "coeff": -0.2018
+      },
+      {
+        "upsilon": 0.8,
+        "rms_dex": 0.14568939348267598,
+        "law_r2": 0.108,
+        "coeff": -0.1796
+      },
+      {
+        "upsilon": 0.85,
+        "rms_dex": 0.1409602837297785,
+        "law_r2": 0.087,
+        "coeff": -0.1587
+      },
+      {
+        "upsilon": 0.9,
+        "rms_dex": 0.1376462642152879,
+        "law_r2": 0.068,
+        "coeff": -0.1391
+      },
+      {
+        "upsilon": 0.95,
+        "rms_dex": 0.1356443473298779,
+        "law_r2": 0.052,
+        "coeff": -0.1206
+      },
+      {
+        "upsilon": 1.0,
+        "rms_dex": 0.13483920507673736,
+        "law_r2": 0.038,
+        "coeff": -0.1031
+      },
+      {
+        "upsilon": 1.05,
+        "rms_dex": 0.13510604143372834,
+        "law_r2": 0.027,
+        "coeff": -0.0864
+      },
+      {
+        "upsilon": 1.1,
+        "rms_dex": 0.13631545995906338,
+        "law_r2": 0.018,
+        "coeff": -0.0706
+      },
+      {
+        "upsilon": 1.15,
+        "rms_dex": 0.1383389499954202,
+        "law_r2": 0.011,
+        "coeff": -0.0556
+      },
+      {
+        "upsilon": 1.2,
+        "rms_dex": 0.1410538163415817,
+        "law_r2": 0.006,
+        "coeff": -0.0412
+      },
+      {
+        "upsilon": 1.25,
+        "rms_dex": 0.14434684484699742,
+        "law_r2": 0.003,
+        "coeff": -0.0274
+      }
+    ]
+  }
+}

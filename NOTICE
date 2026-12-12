@@ -1,0 +1,24 @@
+﻿KishLattice 16pi Initiative LLC — Third-Party Notices & Attributions
+
+This repository relies on—but does not redistribute—the following external
+open-source tools and public scientific archives, each governed by its own
+license and citation terms:
+
+- Lean 4 Theorem Prover and Programming Language
+  Copyright (c) Microsoft Corporation / Lean Focused Research Organization
+  License: Apache License 2.0 (https://github.com/leanprover/lean4)
+
+- mathlib4 (The Lean Mathematical Library)
+  Copyright (c) The mathlib Community
+  License: Apache License 2.0 (https://github.com/leanprover-community/mathlib4)
+
+- Scientific Python Ecosystem
+  Packages listed in requirements.txt (including NumPy, SciPy, Pandas, Astropy,
+  Astroquery, GWpy, scikit-learn, SymPy, PyMatGen, RDKit, Matplotlib, Plotly,
+  and Manim) are installed externally and remain governed by their respective
+  open-source licenses (BSD, MIT, Apache 2.0).
+
+- Public Scientific Archives
+  External datasets (e.g., SPARC, Gaia DR3, ATNF, Planck, SDSS/DESI, Materials
+  Project) remain the property of their respective collaborations and are used
+  under their published academic terms.

@@ -1,0 +1,12 @@
+{
+  "_doc": "Universal default gate contract for the Vector Pull Engine. Per-lake values live in configs_vectorpull/gates/<target>.json and override this base.",
+  "leakage_audit": {
+    "R2_kill_threshold": 0.99,
+    "_rule": "R^2 > threshold => schema is DEAD (target is arithmetic on features)."
+  },
+  "resolution_gate": {
+    "ceiling_expr": "intrinsic_scatter^2 / total_scatter^2",
+    "bar_expr": "1 - n_units^(-extra_constants/n_units)"
+  },
+  "pre_registered_expectation": "NULL: recover baseline, add nothing, unless a concise law clears the resolution bar and transfers."
+}

@@ -1,0 +1,5 @@
+﻿Date:   2026-11-22 16:16
+Python: Python 3.14.5
+Pip:    pip 26.3 from C:\Users\timot\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pip (python 3.14) 
+Git:    git version 2.54.0.windows.1
+Lean:   Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)

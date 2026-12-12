@@ -1,0 +1,24 @@
+{
+  "_doc": "C1 first-light regression pin. The restructured pipeline is 'done' only when run_pipeline_vectorcompass reproduces these to tolerance. Mirrors the house *_regression_vol12 practice.",
+  "target": "C1_Pulsar_Spin_Velocity",
+  "first_light": {
+    "_source": "vol15-old sealed receipt runs/c1_pulsar_control_receipt.json",
+    "n": 54,
+    "S2": 0.169100,
+    "S4": 0.286800
+  },
+  "tolerance": {
+    "_why": "The sealed first-light receipt stored S to 4 dp; the engine computes 6 dp. 1e-4 absorbs that storage-rounding gap. This is a DELIBERATE, documented tolerance, not slop.",
+    "S2": 1e-4,
+    "S4": 1e-4
+  },
+  "engine_observed_full_precision": {
+    "_note": "What the real engine (axial_alignment.test_with_measured_null) produces on the sealed lake in a clean container — recorded here so drift is visible to the 6th decimal.",
+    "S2": 0.169116,
+    "S4": 0.286795,
+    "mean_phase_deg": 68.4,
+    "phase_config": "perpendicular",
+    "p_empirical": 0.2149
+  },
+  "forward_plan": "Once lake-layer Tier-1 (build->validate->promote->seal) reproduces C1_lake.csv byte-for-byte from raw and we re-seal receipts at 6 dp, tighten both tolerances to 1e-6 (pure determinism check)."
+}

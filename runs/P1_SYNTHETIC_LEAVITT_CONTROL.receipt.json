@@ -1,0 +1,22 @@
+{
+  "run_id": "P1_SYNTHETIC_LEAVITT_CONTROL",
+  "executed_utc": "2026-12-10T18:17:59.324805+00:00",
+  "lake": "P1_Synthetic_Leavitt",
+  "lake_sealed_root_digest": "b74f22b2afb51c1abe796230209fe98a1ad30f29af26c375b08ad084d00cba8a",
+  "config_md5": "be8fe5d1c3b89f996d9ebad6e7f2cbe3d9c9d2556855d9dc6161805e66339010",
+  "n": 400,
+  "B1_max_cv_r2": 0.9329,
+  "B1_arms": {
+    "linear_native": 0.9329,
+    "trees_native": 0.9227
+  },
+  "selftest_ingredients_cv_r2": 1.0,
+  "leavitt_slope": -2.3838,
+  "leavitt_r2": 0.9338,
+  "leavitt_t_slope": -74.9,
+  "scramble_p": 0.0,
+  "scramble_null_max": 0.0307,
+  "recovery_r2_min": 0.5,
+  "recovery_met": true,
+  "verdict": "INSTRUMENT VALIDATED; recovery bar R^2>=0.5 MET"
+}

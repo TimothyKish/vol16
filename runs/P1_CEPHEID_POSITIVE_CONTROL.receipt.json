@@ -1,0 +1,22 @@
+{
+  "run_id": "P1_CEPHEID_POSITIVE_CONTROL",
+  "executed_utc": "2026-12-10T18:18:01.991390+00:00",
+  "lake": "P1_Gaia_Cepheids",
+  "lake_sealed_root_digest": "6a96723c6553264bd7ae29e26e0c263ed166acb2148004f266108c4baf05f048",
+  "config_md5": "3fc0f9a41730c35298822c7b935823e8e6915a62c621f6aa60481f01784aee85",
+  "n": 327,
+  "B1_max_cv_r2": 0.4405,
+  "B1_arms": {
+    "linear_native": 0.4405,
+    "trees_native": 0.3764
+  },
+  "selftest_ingredients_cv_r2": 1.0,
+  "leavitt_slope": -2.4062,
+  "leavitt_r2": 0.4266,
+  "leavitt_t_slope": -15.55,
+  "scramble_p": 0.0,
+  "scramble_null_max": 0.0286,
+  "recovery_r2_min": 0.5,
+  "recovery_met": false,
+  "verdict": "INSTRUMENT VALIDATED; recovery bar R^2>=0.5 NOT met (observable-limited)"
+}
