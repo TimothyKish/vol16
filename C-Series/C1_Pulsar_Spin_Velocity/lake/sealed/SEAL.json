@@ -1,0 +1,8 @@
+{
+  "lake": "C1_Pulsar_Spin_Velocity",
+  "algorithm": "sha256",
+  "n_files": 2,
+  "root_digest": "dd2844945f01edfd35bcb0ec8ab63967f78213a56289730f5593cb4c9aac98ae",
+  "sealed_utc": "2026-11-22T19:44:46.101795+00:00",
+  "note": "root_digest covers every file including PROVENANCE.json. Record THIS value in the DOI."
+}
