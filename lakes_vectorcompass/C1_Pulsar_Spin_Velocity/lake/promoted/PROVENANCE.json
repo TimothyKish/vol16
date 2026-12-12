@@ -1,0 +1,15 @@
+{
+  "lake": "C1_Pulsar_Spin_Velocity",
+  "space": "S2_onsky_2D",
+  "origin": "TIER-2 REGRESSION DEMONSTRATION. lake/promoted/C1_lake.csv is the GENUINE vol15-old sealed C1 lake (n=54; Noutsos 2012 arXiv:1205.2305 tables 1 & 2, plus Johnston 2005), re-used BYTE-IDENTICAL to prove the RESTRUCTURED engine_vectorcompass reproduces first light. It was NOT re-pulled from raw in this container.",
+  "tier1_status": "PENDING (beast): build_lake.py -> validate.py --on raw -> promote.py must reproduce this CSV byte-for-byte from the VizieR-mirror raw payloads. When that runs, promote.py overwrites this file with a native ingest provenance record.",
+  "rows_merged_final": 54,
+  "sources": [
+    "VizieR J/MNRAS/388/261 (Noutsos+ 2008)",
+    "Noutsos 2012 (arXiv:1205.2305) tables 1 & 2",
+    "VizieR J/MNRAS/364/1397 (Johnston+ 2005)"
+  ],
+  "derived_columns": {"dtheta_deg": "(PA_vel - PA_spin) mod 180", "ux_sky": "sin(PA_vel)", "uy_sky": "cos(PA_vel)"},
+  "unit_of_independence": "per-pulsar",
+  "honesty_note": "Provenance states the true origin: a reused sealed lake for engine regression, not a fresh ingest. No data was injected or fabricated."
+}

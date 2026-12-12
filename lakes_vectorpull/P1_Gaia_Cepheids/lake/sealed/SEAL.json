@@ -1,0 +1,8 @@
+{
+  "lake": "P1_Gaia_Cepheids",
+  "algorithm": "sha256",
+  "n_files": 2,
+  "root_digest": "6a96723c6553264bd7ae29e26e0c263ed166acb2148004f266108c4baf05f048",
+  "sealed_utc": "2026-11-22T20:07:29.389357+00:00",
+  "note": "root_digest covers every file including PROVENANCE.json. Record THIS value in the DOI."
+}

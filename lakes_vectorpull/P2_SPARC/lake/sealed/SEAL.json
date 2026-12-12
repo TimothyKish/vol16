@@ -1,0 +1,9 @@
+{
+  "lake": "P2_SPARC",
+  "sealed_utc": "2026-12-10T04:57:30.254264+00:00",
+  "root_digest": "2528767e56f2a4c1da2591321eaa082347cd7464a7cf5c242f0f9055aa808ef0",
+  "files": [
+    "P2_SPARC_lake.csv",
+    "PROVENANCE.json"
+  ]
+}

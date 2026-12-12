@@ -1,0 +1,12 @@
+{
+  "control": "Anchor 1 \u2014 Nuclear GOE Positive Control",
+  "isotope": "166Er (compound 167Er, pure s-wave L=0, J^pi=1/2+)",
+  "source": "LOCAL_ENDF_FILE",
+  "url": "C:\\Users\\timot\\Downloads\\n_068-Er-166_6837.zip",
+  "fetched_utc": "2026-12-10T19:08:47.253108+00:00",
+  "n_levels": 167,
+  "energy_min_eV": 15.55,
+  "energy_max_eV": 9486.2,
+  "raw_endf_sha256": "9cd57abc9b9399a54f5d872a486948273f6d53423b53a57fa9a1f51fb588b451",
+  "csv_sha256": "a0ed9696b6a10f42883818d1f18890f47155af6a6c5f9d04ded506fa4b135d99"
+}
